@@ -98,7 +98,7 @@ export const PROJECT_TYPES = [
   { key: 'web', label: 'Web & SaaS', icon: 'lucide:globe' },
   { key: 'architecture', label: 'Architecture & Réseaux', icon: 'lucide:layers' },
   { key: 'cloud', label: 'Systèmes & DevOps', icon: 'lucide:server' },
-  { key: 'consulting', label: 'Gestion & Impact', icon: 'lucide:briefcase' },
+  { key: 'consulting', label: 'ERP & intégration', icon: 'lucide:briefcase' },
 ] as const;
 
 export const EXPERIENCE_TYPES = [

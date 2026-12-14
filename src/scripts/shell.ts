@@ -66,6 +66,7 @@ function selectCommand(i: number) {
   paletteIndex = (i + items.length) % items.length;
   items.forEach((li, j) => li.setAttribute('aria-selected', String(j === paletteIndex)));
   const current = items[paletteIndex];
+  if (!current) return;
   current.scrollIntoView({ block: 'nearest' });
   $('[data-palette-input]')?.setAttribute('aria-activedescendant', current.id);
 }

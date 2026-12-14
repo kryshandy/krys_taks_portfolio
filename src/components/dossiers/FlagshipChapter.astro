@@ -62,7 +62,7 @@ const period = d.duration ?? String(d.year);
           <ul class="mt-2 grid grid-cols-2 border-t rule-strong sm:grid-cols-3">
             {d.metrics.map(m => (
               <li class="border-b py-4 pr-3 rule">
-                <span class="block font-serif text-[1.7rem] leading-none">{m.value}</span>
+                <span class={m.value.length > 10 ? 'block pt-1 font-mono text-[0.9rem] leading-snug' : 'block font-serif text-[1.8rem] leading-none'}>{m.value}</span>
                 <span class="meta mt-2 block">{m.label}</span>
               </li>
             ))}

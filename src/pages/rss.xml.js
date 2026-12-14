@@ -8,9 +8,9 @@ export async function GET(context) {
   );
 
   return rss({
-    title: 'Tchuente Takodjou Krys Handy — Activité technique & R&D',
+    title: 'Krys Handy Tchuente — Journal technique',
     description:
-      "Flux d'activité technique, jalons de projets (VoxIA, Guardians AI, KitchenPulse), certifications et distinctions de Krys Handy.",
+      "Jalons de projets, missions, certifications et distinctions de Krys Handy Tchuente : systèmes, réseaux, développement full stack et Odoo.",
     site: context.site || 'https://kryshandy.com',
     items: sorted.slice(0, 20).map(activity => ({
       title: activity.data.title,
