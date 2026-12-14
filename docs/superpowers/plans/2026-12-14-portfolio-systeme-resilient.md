@@ -40,6 +40,7 @@ Serif, Inter Tight variable, JetBrains Mono variable).
 ### Task 1: Contenu aligné sur le nouveau CV + script de vérification
 
 **Files:**
+
 - Create: `public/CV_Krys_Handy_Tchuente.pdf` (copie depuis Téléchargements) ; delete `public/CV_TCHUENTE_KRYS_HANDY.pdf`
 - Modify: `src/utils/constants.ts` (role, bioShort, cvPath, availability, SKILL_CATEGORIES → 8 familles du CV)
 - Modify: `src/content/config.ts` (enum `skills.category` → `devops | systems | network | dev | api | data | erp | collab`)
@@ -50,6 +51,7 @@ Serif, Inter Tight variable, JetBrains Mono variable).
 - Create: `scripts/verify-build.mjs` ; ajouter `"verify": "node scripts/verify-build.mjs"` dans `package.json`
 
 **Interfaces:**
+
 - Produces: `getFlagships(): Promise<CollectionEntry<'projects'>[]>` et `getIndexProjects()` dans `src/utils/projects.ts` (featured triés par `order`, puis le reste par `year` décroissant).
 
 - [ ] Step 1 : écrire `scripts/verify-build.mjs`. Il lit `dist/` et échoue (exit 1) si l'une de ces conditions n'est pas remplie : `dist/index.html` contient `CV_Krys_Handy_Tchuente.pdf` ; ne contient pas `3 certifications` ni `8 projets livrés` ; contient les 6 titres courts phares dans l'ordre ; `dist/projets/<slug>/index.html` existe pour chaque fichier de `src/content/projects` ; `dist/sw.js` existe et liste `/CV_Krys_Handy_Tchuente.pdf`.
@@ -61,6 +63,7 @@ Serif, Inter Tight variable, JetBrains Mono variable).
 ### Task 2: Système visuel « dossier d'ingénieur »
 
 **Files:**
+
 - Modify: `package.json` (+ `@fontsource/instrument-serif`, `@fontsource-variable/inter-tight`, `@fontsource-variable/jetbrains-mono` ; − geist)
 - Rewrite: `src/styles/global.css` (tokens `--paper --ink --signal --rule --muted`, `.dark`, composants `.rule`, `.section-mark`, `.fig`, `.spec-table`, `.btn`, `.btn-ghost`)
 - Simplify: `tailwind.config.mjs` (couleurs mappées sur les tokens, `fontFamily.serif/sans/mono`, échelle typographique éditoriale ; retirer les animations inutilisées)
@@ -73,6 +76,7 @@ Serif, Inter Tight variable, JetBrains Mono variable).
 ### Task 3: Coque — en-tête, boot, statut hors-ligne, ⌘K, dialogue recruteur
 
 **Files:**
+
 - Rewrite: `src/components/Header.astro`, `src/components/Footer.astro`, `src/components/ThemeToggle.astro`
 - Create: `src/components/shell/BootSequence.astro` (overlay injecté par JS, `sessionStorage.booted`, < 900 ms, Échap/clic pour passer, absent sous reduced-motion)
 - Create: `src/components/shell/OfflineStatus.astro` (lit `navigator.onLine` et l'état d'enregistrement du SW ; libellés « Disponible hors-ligne » / « Hors réseau — tout fonctionne »)
@@ -87,6 +91,7 @@ Serif, Inter Tight variable, JetBrains Mono variable).
 ### Task 4: Page d'accueil — sections
 
 **Files:**
+
 - Rewrite: `Hero.astro` (§ 01 Ouverture), `Profile.astro`, `Skills.astro` (fiche de spécifications à 8 familles), `Experience.astro` (journal daté), `Lab.astro` (restyle seulement, logique canvas conservée et couleurs lues depuis les tokens), `Activity.astro`, `GitHubStats.astro`, `Testimonials.astro`, `Contact.astro`
 - Create: `src/components/dossiers/FlagshipChapter.astro` (props : `entry`, `index: number`), `src/components/dossiers/ArchitectureFigure.astro` (props : `slug` ; SVG au trait par phare, avec repli générique), `src/components/dossiers/WorkIndex.astro` (tableau dépliable avec `<details>`)
 - Delete: `Projects.astro`, `ProjectCard.astro` (remplacés)
@@ -99,6 +104,7 @@ Serif, Inter Tight variable, JetBrains Mono variable).
 ### Task 5: Pages dossiers `/projets/[slug]/`
 
 **Files:**
+
 - Create: `src/pages/projets/[slug].astro` (`getStaticPaths` sur `projects` ; en-tête dossier, tableau de spécifications, figure, corps Markdown rendu avec prose restylée, précédent/suivant)
 - Modify: `src/pages/rss.xml.js` si elle référence d'anciennes URL
 
@@ -108,6 +114,7 @@ Serif, Inter Tight variable, JetBrains Mono variable).
 ### Task 6: Hors-ligne réel
 
 **Files:**
+
 - Create: `src/pages/sw.js.ts` (endpoint `GET` qui renvoie le SW ; précache `/`, `/projets/<slug>/` pour tous les projets, `/CV_Krys_Handy_Tchuente.pdf`, `/favicon.svg`, `/images/profile.webp` ; stratégie network-first pour la navigation avec repli cache, cache-first pour `/_astro/*` et les polices ; nom de cache versionné par un hash de la liste)
 - Modify: `public/_headers` (`/sw.js` → `Cache-Control: no-cache`, `Service-Worker-Allowed: /`)
 - Modify: `OfflineStatus.astro` (enregistre `/sw.js` en production seulement)

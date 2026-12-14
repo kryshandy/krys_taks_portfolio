@@ -156,8 +156,8 @@ Créez un fichier JSON (ex: `2026-06-nouvelle-certif.json`) :
 Pour actualiser votre CV à télécharger :
 
 1. Exportez votre nouveau CV en PDF.
-2. Renommez-le exactement : **`CV_TCHUENTE_KRYS_HANDY.pdf`**
-3. Déposez-le dans le dossier : **`public/CV_TCHUENTE_KRYS_HANDY.pdf`**
+2. Renommez-le exactement : **`CV_Krys_Handy_Tchuente.pdf`**
+3. Déposez-le dans le dossier : **`public/CV_Krys_Handy_Tchuente.pdf`**
    Le bouton de téléchargement du site servira automatiquement votre nouveau fichier sans aucune modification de code.
 
 ---

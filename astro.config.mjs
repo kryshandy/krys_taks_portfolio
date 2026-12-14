@@ -15,8 +15,13 @@ export default defineConfig({
       lastmod: new Date(),
       serialize(item) {
         // Accueil et dossiers phares en tête de priorité.
-        if (item.url === 'https://kryshandy.com/') return { ...item, priority: 1.0, changefreq: 'weekly' };
-        if (/\/projets\/(modulis|odoo-migration|karaavel|infra-reseaux|santecam|voxia)\/$/.test(item.url))
+        if (item.url === 'https://kryshandy.com/')
+          return { ...item, priority: 1.0, changefreq: 'weekly' };
+        if (
+          /\/projets\/(modulis|odoo-migration|karaavel|infra-reseaux|santecam|voxia)\/$/.test(
+            item.url
+          )
+        )
           return { ...item, priority: 0.9 };
         return { ...item, priority: 0.7 };
       },

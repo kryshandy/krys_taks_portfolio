@@ -1,88 +1,74 @@
-# Portfolio Officiel — TCHUENTE TAKODJOU KRYS HANDY
+# Portfolio — Tchuente Takodjou Krys Handy
 
-Site vitrine et portfolio d'ingénierie logicielle pour **Tchuente Takodjou Krys Handy** — Concepteur Logiciel & Développeur Full-Stack · IA Embarquée (Offline-First) · Cybersécurité & Réseaux Cisco.
+Portfolio de **Tchuente Takodjou Krys Handy** : systèmes & réseaux · développement full stack · CI/CD · Odoo.
+En ligne sur [kryshandy.com](https://kryshandy.com).
 
-Construit avec **Astro 4**, **TypeScript**, **Tailwind CSS**, collections de données typées via **Zod** et support d'édition visuelle **TinaCMS**.
+## Le concept : un « système résilient »
 
----
+Le site est conçu comme un **dossier d'ingénieur imprimé** qui **fonctionne réellement hors-ligne** :
 
-## 🎯 Identité & Vision
+- **Hors-ligne réel.** Un service worker généré au build (`src/pages/sw.js.ts`) met en cache toutes les pages, les CSS/JS, les polices, les images et le CV. Après une première visite, tout reste consultable sans réseau. Un témoin dans l'en-tête affiche l'état.
+- **Version recruteur · 30 s.** Un panneau toujours accessible regroupe le résumé, les preuves, les 6 dossiers phares, la stack, le CV et le contact (également ouvrable via `/#recruteur`).
+- **Palette de commandes.** `Ctrl+K` / `⌘K` ou `/` pour aller à une section, ouvrir un projet, télécharger le CV ou copier l'e-mail.
+- **Dossiers.** Chaque projet a sa page `/projets/<slug>/` avec une fiche technique, un schéma d'architecture au trait et son récit.
 
-- **Bâtisseur de solutions à fort impact social** : IA d'assistance offline pour personnes malvoyantes (**VoxIA**), sécurité civile & prévention (**Guardians AI**), e-santé & triage clinique (**SanteCam** — _1er Prix Hackathon EEUEZ_).
-- **Architecture Offline-First & Résiliente** : Applications fonctionnant avec une latence quasi-nulle sans dépendre obligatoirement du cloud ou d'une connexion internet.
-- **Rigueur d'Ingénierie & Sécurité** : Certification **OPSWAT Academy CIP** (Critical Infrastructure Protection), segmentation réseau Cisco IOS et protocoles défensifs.
-- **Auto-mise à jour & Modularité** : Ajout de projets, compétences ou activités par simple création de fichiers Markdown/JSON ou via l'interface TinaCMS.
+Direction visuelle : papier `#F2EFE8` et encre `#14130F`, une seule couleur de signal (`#FF4F1F`), Instrument Serif, Inter Tight et JetBrains Mono, auto-hébergées. Thème « nuit » inclus.
 
----
-
-## 🏗 Stack Technique
-
-| Couche                  | Technologie                                                                     |
-| ----------------------- | ------------------------------------------------------------------------------- |
-| **Générateur Statique** | Astro 4 (Content Collections typées Zod, zéro surcoût JS initial)               |
-| **Design System**       | Tailwind CSS (Dark/Light mode personnalisé, tokens ergonomiques, accessibilité) |
-| **Icônes**              | Astro Icon + Lucide Icons                                                       |
-| **Typographie**         | Geist Sans & Geist Mono Variable                                                |
-| **Gestion de Contenu**  | Markdown + JSON + TinaCMS (`/admin`)                                            |
-| **Déploiement cible**   | Cloudflare Pages / Vercel / GitHub Pages (statique ultra-rapide)                |
-
----
-
-## 🚀 Démarrage Rapide
+## Lancer le site
 
 ```bash
-# 1. Installer les dépendances
-npm install
-
-# 2. Lancer le serveur de développement local
-npm run dev
-# -> Disponible sur http://localhost:4321
-
-# 3. Lancer en mode édition visuelle TinaCMS
-npm run tina
-# -> Interface d'administration sur http://localhost:4321/admin
-
-# 4. Compilation de production
-npm run build
+npm install          # une seule fois
+npm run dev          # développement → http://localhost:4321
+npm run build        # build de production dans dist/
+npm run preview      # sert dist/ (seul mode où le hors-ligne est actif)
+npm run verify       # contrôle du build : CV, dossiers phares, pages, hors-ligne, SEO
 ```
 
----
+Autres scripts : `npm run lint`, `npm run typecheck`, `npm run og` (régénère les images de partage).
 
-## 📁 Organisation du Code
+## Mettre à jour le contenu
+
+Tout le contenu se trouve dans `src/content/` :
+
+| Dossier         | Contenu                                              | Format   |
+| --------------- | ---------------------------------------------------- | -------- |
+| `projects/`     | Projets ; `featured: true` + `order` = dossier phare | Markdown |
+| `experience/`   | Parcours professionnel et formation                  | Markdown |
+| `skills/`       | Compétences par famille                              | JSON     |
+| `activities/`   | Journal : jalons, certifications                     | JSON     |
+| `testimonials/` | Témoignages                                          | Markdown |
+
+Les informations personnelles (nom, rôle, contact, preuves, chemin du CV) sont dans `src/utils/constants.ts`.
+
+- **Ajouter un projet** : créer `src/content/projects/mon-projet.md`, puis lancer `npm run og` pour son image de partage. Sa page, son entrée dans le sitemap et sa mise en cache hors-ligne sont automatiques.
+- **Ajouter un schéma d'architecture** : ajouter une entrée dans `DIAGRAMS` de `src/components/dossiers/ArchitectureFigure.astro`.
+- **Remplacer le CV** : déposer le PDF dans `public/` et mettre à jour `cvPath` / `cvFileName` dans `constants.ts`.
+
+## SEO
+
+- Le nom complet **Tchuente Takodjou Krys Handy** figure dans le titre, le `<h1>`, la meta description et les données structurées.
+- JSON-LD : `Person`, `WebSite`, `ProfilePage`, `ItemList` des dossiers phares ; `CreativeWork` et `BreadcrumbList` sur chaque projet.
+- Balises canonical, hreflang, Open Graph et Twitter sur chaque page, avec une image de partage générée par page (`public/og/`).
+- Sitemap avec priorités (`@astrojs/sitemap`), `robots.txt`, page 404 en `noindex`.
+
+## Structure
 
 ```
 src/
-├── components/          # Composants UI d'excellence (Hero, Lab, Projects, Skills...)
-├── content/             # Collections de données typées Zod
-│   ├── projects/        # Fiches projets complètes (VoxIA, Guardians AI, KitchenPulse...)
-│   ├── experience/      # Postes, formations et cursus académique
-│   ├── skills/          # Compétences par catégories
-│   ├── testimonials/    # Évaluations et retours de pairs / jury
-│   └── activities/      # Journal chronologique des jalons et certifications
-├── layouts/             # BaseLayout (SEO, a11y, thème) & MainLayout
-├── pages/
-│   ├── index.astro      # Vitrine principale interactive
-│   ├── admin/           # Point d'entrée TinaCMS
-│   └── rss.xml.js       # Flux RSS d'activité technique
-├── styles/              # global.css (tokens, mesh gradient, dark/light classes)
-└── utils/               # constants.ts (liens sociaux, coordonnées) & helpers.ts
-public/
-├── CV_TCHUENTE_KRYS_HANDY.pdf # CV officiel téléchargeable
-├── favicon.svg          # Favicon monogramme KH
-└── manifest.json        # PWA Web Manifest
+├── components/
+│   ├── shell/        # Boot, palette ⌘K, panneau recruteur, statut hors-ligne
+│   ├── dossiers/     # Chapitres phares, schémas d'architecture, index
+│   └── *.astro       # Sections de l'accueil (§ 01 à § 10)
+├── content/          # Collections typées (Zod)
+├── layouts/          # BaseLayout (SEO, thème) et MainLayout (coque)
+├── pages/            # Accueil, /projets/[slug], 404, rss.xml, sw.js
+├── scripts/shell.ts  # Comportements client (sans framework)
+└── utils/            # constants, projects, seo
+scripts/
+├── verify-build.mjs  # Garde-fous du build
+└── generate-og.mjs   # Images Open Graph et icônes
 ```
 
----
+## Déploiement
 
-## 📘 Guide de Maintenance
-
-Consultez **`GUIDE_MISE_A_JOUR.md`** à la racine pour apprendre en 2 minutes à :
-
-1. Ajouter un nouveau projet
-2. Ajouter une compétence ou une certification
-3. Mettre à jour votre CV
-4. Déployer en ligne gratuitement sur Cloudflare Pages.
-
----
-
-**© 2026 TCHUENTE TAKODJOU KRYS HANDY** · [GitHub](https://github.com/kryshandy) · [Email](mailto:tchuentekryshandy@gmail.com)
+Cloudflare Workers (assets statiques), voir `wrangler.toml`. Les en-têtes (cache, CSP, service worker) sont définis dans `public/_headers`.
