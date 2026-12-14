@@ -24,7 +24,7 @@ Serif, Inter Tight variable, JetBrains Mono variable).
 - Le contenu factuel vient du CV `CV_Krys_Handy_Tchuente.pdf` ou des fichiers de contenu existants ; aucun chiffre inventé.
 - Dossiers phares, dans l'ordre : Modulis, Migration Sage→Odoo, NAUMUR/Karaavel, Infra & réseaux, SanteCam, VoxIA.
 - Aucune section actuelle n'est supprimée (Profil, Compétences, Parcours, Lab, Activité, GitHub, Témoignages, Contact).
-- Commits sans aucune mention de Claude/Anthropic ; identité git existante.
+- Commits avec l’identité git existante de l’auteur uniquement.
 - `npm run build`, `npm run lint` et `npm run typecheck` passent à la fin de chaque tâche.
 
 ## Review Focus
