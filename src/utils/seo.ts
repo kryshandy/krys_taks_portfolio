@@ -26,7 +26,11 @@ export function personJsonLd(): Record<string, unknown> {
       addressLocality: PERSONAL_INFO.locality,
       addressCountry: PERSONAL_INFO.country,
     },
-    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Keyce Informatique', address: 'Yaoundé, Cameroun' },
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Keyce Informatique',
+      address: 'Yaoundé, Cameroun',
+    },
     knowsLanguage: ['fr', 'en'],
     knowsAbout: [
       'Développement full stack',
@@ -53,10 +57,19 @@ export function personJsonLd(): Record<string, unknown> {
       'IA embarquée offline-first',
     ],
     hasCredential: [
-      { '@type': 'EducationalOccupationalCredential', name: 'Certification Club EBIOS 2026 — analyse de risques' },
-      { '@type': 'EducationalOccupationalCredential', name: 'OPSWAT Academy — Introduction au CIP' },
+      {
+        '@type': 'EducationalOccupationalCredential',
+        name: 'Certification Club EBIOS 2026 — analyse de risques',
+      },
+      {
+        '@type': 'EducationalOccupationalCredential',
+        name: 'OPSWAT Academy — Introduction au CIP',
+      },
     ],
-    award: ['1er prix — Hackathon EEUEZ (SanteCam)', 'Finale régionale africaine — compétition GCD4F'],
+    award: [
+      '1er prix — Hackathon EEUEZ (SanteCam)',
+      'Finale régionale africaine — compétition GCD4F',
+    ],
     worksFor: { '@type': 'Organization', name: 'Modulis', url: 'https://modulis.tech' },
     sameAs: [PERSONAL_INFO.github, PERSONAL_INFO.linkedin],
   };

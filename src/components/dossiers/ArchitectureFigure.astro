@@ -6,7 +6,16 @@ interface Props {
   title: string;
   figNumber: string;
 }
-type N = { id: string; x: number; y: number; w?: number; label: string; sub?: string; accent?: boolean; dashed?: boolean };
+type N = {
+  id: string;
+  x: number;
+  y: number;
+  w?: number;
+  label: string;
+  sub?: string;
+  accent?: boolean;
+  dashed?: boolean;
+};
 type Diagram = { nodes: N[]; edges: [string, string, string?][]; note?: string };
 
 const H = 46;
@@ -27,7 +36,7 @@ const DIAGRAMS: Record<string, Diagram> = {
       ['profil', 'pay'],
       ['profil', 'web'],
     ],
-    note: 'Profil → vérification → paiement → carte physique',
+    note: 'Le profil est vérifié, payé, puis relié à une carte physique.',
   },
   'odoo-migration': {
     nodes: [
@@ -43,7 +52,7 @@ const DIAGRAMS: Record<string, Diagram> = {
       ['qa', 'art'],
       ['qa', 'pdv'],
     ],
-    note: 'Aucun article ne passe sans contrôle',
+    note: 'Aucun article n’entre dans Odoo sans contrôle.',
   },
   karaavel: {
     nodes: [
@@ -57,12 +66,12 @@ const DIAGRAMS: Record<string, Diagram> = {
       ['web', 'api', 'HTTPS'],
       ['api', 'db'],
     ],
-    note: 'Domaines métier isolés · conteneurs Docker',
+    note: 'Domaines métier isolés, déployés en conteneurs Docker.',
   },
   'infra-reseaux': {
     nodes: [
       { id: 'ad', x: 20, y: 20, label: 'Active Directory', sub: 'identités' },
-      { id: 'dns', x: 20, y: 105, label: 'DNS · DHCP', sub: 'services' },
+      { id: 'dns', x: 20, y: 105, label: 'DNS, DHCP', sub: 'services' },
       { id: 'iis', x: 20, y: 190, label: 'IIS HTTPS', sub: '+ messagerie' },
       { id: 'core', x: 234, y: 105, label: 'Routage OSPF', sub: 'multi-zones', accent: true },
       { id: 'vlan', x: 448, y: 40, label: 'VLAN / service', sub: 'plan VLSM' },
@@ -75,7 +84,7 @@ const DIAGRAMS: Record<string, Diagram> = {
       ['core', 'vlan'],
       ['core', 'acl'],
     ],
-    note: 'Windows Server 2022 + réseau hospitalier (Packet Tracer)',
+    note: 'Windows Server 2022 et réseau hospitalier sous Packet Tracer.',
   },
   santecam: {
     nodes: [
@@ -91,7 +100,7 @@ const DIAGRAMS: Record<string, Diagram> = {
       ['api', 'ia'],
       ['api', 'db'],
     ],
-    note: 'Orientation vers le bon centre de santé',
+    note: 'Le patient est orienté vers le bon centre de santé.',
   },
   voxia: {
     nodes: [
@@ -108,7 +117,7 @@ const DIAGRAMS: Record<string, Diagram> = {
       ['nlp', 'tts'],
       ['nlp', 'room'],
     ],
-    note: '100 % sur l’appareil · aucune requête réseau',
+    note: 'Tout tourne sur l’appareil, sans aucune requête réseau.',
   },
 };
 
@@ -132,7 +141,7 @@ const markerId = `arrow-${slug}`;
 {
   d && (
     <figure class="reveal">
-      <div class="crop border bg-paper-2/60 p-4 rule sm:p-6">
+      <div class="rounded-[4px] bg-paper-2 p-4 sm:p-7">
         <svg
           viewBox="0 0 600 260"
           class="h-auto w-full text-ink"
@@ -144,7 +153,15 @@ const markerId = `arrow-${slug}`;
             {d.nodes.map(n => `${n.label} (${n.sub ?? ''})`).join(', ')}. {d.note}
           </desc>
           <defs>
-            <marker id={markerId} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <marker
+              id={markerId}
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto-start-reverse"
+            >
               <path d="M0 0 L10 5 L0 10 z" fill="currentColor" />
             </marker>
           </defs>
@@ -155,12 +172,20 @@ const markerId = `arrow-${slug}`;
             const p = anchor(a, b);
             // Coude orthogonal pour les liaisons non alignées
             const mx = (p.x1 + p.x2) / 2;
-            const path = p.y1 === p.y2 || p.x1 === p.x2
-              ? `M${p.x1} ${p.y1} L${p.x2} ${p.y2}`
-              : `M${p.x1} ${p.y1} H${mx} V${p.y2} H${p.x2}`;
+            const path =
+              p.y1 === p.y2 || p.x1 === p.x2
+                ? `M${p.x1} ${p.y1} L${p.x2} ${p.y2}`
+                : `M${p.x1} ${p.y1} H${mx} V${p.y2} H${p.x2}`;
             return (
               <g>
-                <path d={path} fill="none" stroke="currentColor" stroke-width="1.1" marker-end={`url(#${markerId})`} class="fig-edge" />
+                <path
+                  d={path}
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.1"
+                  marker-end={`url(#${markerId})`}
+                  class="fig-edge"
+                />
                 {label && (
                   <text x={mx} y={Math.min(p.y1, p.y2) - 7} text-anchor="middle" class="fig-label">
                     {label}
@@ -179,15 +204,26 @@ const markerId = `arrow-${slug}`;
                   width={w}
                   height={H}
                   fill={n.accent ? 'rgb(var(--signal))' : 'rgb(var(--paper))'}
+                  rx="3"
                   stroke="currentColor"
                   stroke-width="1.1"
                   stroke-dasharray={n.dashed ? '4 3' : undefined}
                 />
-                <text x={n.x + 10} y={n.y + 19} class="fig-node" fill={n.accent ? 'rgb(20 19 15)' : 'currentColor'}>
+                <text
+                  x={n.x + 10}
+                  y={n.y + 19}
+                  class="fig-node"
+                  fill={n.accent ? 'rgb(20 19 15)' : 'currentColor'}
+                >
                   {n.label}
                 </text>
                 {n.sub && (
-                  <text x={n.x + 10} y={n.y + 35} class="fig-sub" fill={n.accent ? 'rgb(20 19 15)' : 'currentColor'}>
+                  <text
+                    x={n.x + 10}
+                    y={n.y + 35}
+                    class="fig-sub"
+                    fill={n.accent ? 'rgb(20 19 15)' : 'currentColor'}
+                  >
                     {n.sub}
                   </text>
                 )}
@@ -197,8 +233,9 @@ const markerId = `arrow-${slug}`;
         </svg>
       </div>
       <figcaption class="fig-caption">
-        <span class="text-ink">Fig. {figNumber}</span>
-        <span>Architecture — {title}{d.note ? ` · ${d.note}` : ''}</span>
+        <span>
+          <span class="font-[600] text-ink">Architecture de {title}.</span> {d.note}
+        </span>
       </figcaption>
     </figure>
   )
@@ -206,15 +243,16 @@ const markerId = `arrow-${slug}`;
 
 <style>
   .fig-node {
-    font: 600 13px var(--font-sans);
+    font: 700 13.5px var(--font-sans);
+    font-stretch: 82%;
   }
   .fig-sub {
-    font: 400 10.5px var(--font-mono);
+    font: 400 10.5px var(--font-sans);
     letter-spacing: 0.04em;
     opacity: 0.75;
   }
   .fig-label {
-    font: 400 10px var(--font-mono);
+    font: 400 10px var(--font-sans);
     letter-spacing: 0.06em;
     fill: currentColor;
     opacity: 0.7;

@@ -39,7 +39,6 @@ const { entry, index, total, prev, next } = Astro.props;
 const { Content } = await entry.render();
 const d = entry.data;
 const name = projectName(entry);
-const num = String(index + 1).padStart(2, '0');
 const typeLabel = PROJECT_TYPES.find(t => t.key === d.type)?.label ?? d.type;
 
 // Titre SEO : 50–60 caractères visés, sans dépasser ~65.
@@ -47,10 +46,12 @@ const seoTitle = (() => {
   const suffix = ' | Tchuente Takodjou Krys Handy';
   let stack = d.stack.slice(0, 3);
   // Retire des technos jusqu'à tenir dans ~65 caractères.
-  while (stack.length > 1 && `${name} — ${stack.join(', ')}${suffix}`.length > 72) stack = stack.slice(0, -1);
+  while (stack.length > 1 && `${name} — ${stack.join(', ')}${suffix}`.length > 72)
+    stack = stack.slice(0, -1);
   return `${name} — ${stack.join(', ')}${suffix}`;
 })();
-const seoDescription = d.description.length > 160 ? `${d.description.slice(0, 157).trimEnd()}…` : d.description;
+const seoDescription =
+  d.description.length > 160 ? `${d.description.slice(0, 157).trimEnd()}…` : d.description;
 const jsonLd = await projectJsonLd(entry);
 
 const spec: [string, string][] = [
@@ -59,8 +60,10 @@ const spec: [string, string][] = [
   ['Domaine', typeLabel],
   ['Période', d.duration ?? String(d.year)],
   ...(d.client ? ([['Contexte', d.client]] as [string, string][]) : []),
-  ...(d.teamSize ? ([['Équipe', `${d.teamSize} personne${d.teamSize > 1 ? 's' : ''}`]] as [string, string][]) : []),
-  ['Stack', d.stack.join(' · ')],
+  ...(d.teamSize
+    ? ([['Équipe', `${d.teamSize} personne${d.teamSize > 1 ? 's' : ''}`]] as [string, string][])
+    : []),
+  ['Stack', d.stack.join(', ')],
 ];
 ---
 
@@ -75,7 +78,7 @@ const spec: [string, string][] = [
 >
   <article aria-labelledby="dossier-title">
     <div class="frame">
-      <nav aria-label="Fil d’Ariane" class="meta flex flex-wrap gap-x-3 border-b py-4 rule">
+      <nav aria-label="Fil d’Ariane" class="meta rule flex flex-wrap gap-x-3 border-b py-4">
         <a href="/" class="link-draw">Accueil</a><span aria-hidden="true">/</span>
         <a href="/#dossiers" class="link-draw">Dossiers</a><span aria-hidden="true">/</span>
         <span aria-current="page" class="text-ink">{name}</span>
@@ -83,37 +86,73 @@ const spec: [string, string][] = [
 
       <header class="grid gap-8 pb-14 pt-12 lg:grid-cols-12 lg:gap-8">
         <div class="lg:col-span-3">
-          <p class="font-serif text-[clamp(4.5rem,10vw,8rem)] leading-[0.8] text-ink/15" aria-hidden="true">{num}</p>
-          <p class="meta mt-3">Dossier {num} / {String(total).padStart(2, '0')}{d.featured && ' · Phare'}</p>
+          <p class="meta">{d.featured ? 'Projet phare' : 'Projet'}, {d.year}</p>
+          <p class="meta mt-1">{STATUS_LABELS[d.status]}</p>
         </div>
         <div class="lg:col-span-9">
-          <p class="meta mb-4 text-signal-ink">{STATUS_LABELS[d.status]} · {d.year}</p>
-          <h1 id="dossier-title" class="font-serif text-[clamp(2.6rem,7vw,5.6rem)] leading-[0.95] tracking-[-0.015em]">
+          <h1
+            id="dossier-title"
+            class="stretch-62 text-[clamp(2.8rem,7.4vw,6.4rem)] font-[840] uppercase leading-[0.88]"
+          >
             {d.title}
           </h1>
           <p class="mt-6 max-w-3xl text-[1.2rem] leading-relaxed text-ink-2">{d.description}</p>
           <p class="mt-8 flex flex-wrap gap-3">
-            {d.demoUrl && <a href={d.demoUrl} class="btn" target="_blank" rel="noopener">Voir en ligne ↗</a>}
-            {d.repoUrl && <a href={d.repoUrl} class="btn-ghost" target="_blank" rel="noopener">Code source ↗</a>}
-            <a href={PERSONAL_INFO.cvPath} download={PERSONAL_INFO.cvFileName} class="btn-ghost">CV (PDF) ↓</a>
+            {
+              d.demoUrl && (
+                <a href={d.demoUrl} class="btn" target="_blank" rel="noopener">
+                  Voir en ligne
+                </a>
+              )
+            }
+            {
+              d.repoUrl && (
+                <a href={d.repoUrl} class="btn-ghost" target="_blank" rel="noopener">
+                  Code source
+                </a>
+              )
+            }
+            <a href={PERSONAL_INFO.cvPath} download={PERSONAL_INFO.cvFileName} class="btn-ghost"
+              >CV (PDF)</a
+            >
           </p>
         </div>
       </header>
 
-      <section class="grid gap-12 border-t py-14 rule-strong lg:grid-cols-12 lg:gap-8" aria-label="Synthèse">
+      <section
+        class="rule-strong grid gap-12 border-t py-14 lg:grid-cols-12 lg:gap-8"
+        aria-label="Synthèse"
+      >
         <div class="lg:col-span-5">
           <table class="spec">
             <caption class="meta mb-3 text-left">Fiche technique</caption>
             <tbody>
-              {spec.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+              {
+                spec.map(([k, v]) => (
+                  <tr>
+                    <>
+                      <th scope="row">{k}</th>
+                      <td>{v}</td>
+                    </>
+                  </tr>
+                ))
+              }
             </tbody>
           </table>
           {
             d.metrics && d.metrics.length > 0 && (
-              <ul class="mt-8 grid grid-cols-2 border-t rule-strong">
+              <ul class="rule-strong mt-8 grid grid-cols-2 border-t">
                 {d.metrics.map(m => (
-                  <li class="border-b py-4 pr-3 rule">
-                    <span class={m.value.length > 10 ? 'block pt-1 font-mono text-[0.9rem] leading-snug' : 'block font-serif text-[1.8rem] leading-none'}>{m.value}</span>
+                  <li class="rule border-b py-4 pr-3">
+                    <span
+                      class={
+                        m.value.length > 10
+                          ? 'stretch-88 block pt-1 text-[0.9rem] leading-snug'
+                          : 'stretch-75 block text-[1.8rem] font-[760] leading-none'
+                      }
+                    >
+                      {m.value}
+                    </span>
                     <span class="meta mt-2 block">{m.label}</span>
                   </li>
                 ))}
@@ -122,36 +161,47 @@ const spec: [string, string][] = [
           }
         </div>
         <div class="lg:col-span-7">
-          <ArchitectureFigure slug={entry.slug} title={name} figNumber={`${num}.1`} />
+          <ArchitectureFigure slug={entry.slug} title={name} figNumber="" />
           <dl class="mt-10 text-[1.02rem]">
-            <div class="grid gap-1 border-t py-4 rule sm:grid-cols-[7rem_1fr] sm:gap-4">
+            <div class="rule grid gap-1 border-t py-4 sm:grid-cols-[7rem_1fr] sm:gap-4">
               <dt class="meta pt-1">Problème</dt><dd class="text-ink-2">{d.problem}</dd>
             </div>
-            <div class="grid gap-1 border-t py-4 rule sm:grid-cols-[7rem_1fr] sm:gap-4">
+            <div class="rule grid gap-1 border-t py-4 sm:grid-cols-[7rem_1fr] sm:gap-4">
               <dt class="meta pt-1">Solution</dt><dd class="text-ink-2">{d.solution}</dd>
             </div>
-            <div class="grid gap-1 border-t py-4 rule sm:grid-cols-[7rem_1fr] sm:gap-4">
-              <dt class="meta pt-1 text-signal-ink">Impact</dt><dd class="font-medium">{d.impact}</dd>
+            <div class="rule grid gap-1 border-t py-4 sm:grid-cols-[7rem_1fr] sm:gap-4">
+              <dt class="meta pt-1 text-signal-ink">Impact</dt><dd class="font-medium">
+                {d.impact}
+              </dd>
             </div>
           </dl>
         </div>
       </section>
 
-      <section class="grid border-t py-14 rule-strong lg:grid-cols-12 lg:gap-8" aria-label="Récit du projet">
+      <section
+        class="rule-strong grid border-t py-14 lg:grid-cols-12 lg:gap-8"
+        aria-label="Récit du projet"
+      >
         <p class="meta mb-6 lg:col-span-3">Le dossier en détail</p>
         <div class="dossier-prose lg:col-span-8">
           <Content />
         </div>
       </section>
 
-      <nav aria-label="Autres dossiers" class="grid border-t rule-strong sm:grid-cols-2">
-        <a href={projectHref(prev)} class="group border-b py-8 pr-6 rule sm:border-b-0">
-          <span class="meta">← Dossier précédent</span>
-          <span class="mt-2 block font-serif text-[2rem] leading-tight group-hover:text-signal-ink">{projectName(prev)}</span>
+      <nav aria-label="Autres dossiers" class="rule-strong grid border-t sm:grid-cols-2">
+        <a href={projectHref(prev)} class="rule group border-b py-8 pr-6 sm:border-b-0">
+          <span class="meta">Dossier précédent</span>
+          <span
+            class="stretch-75 mt-2 block text-[2rem] font-[760] leading-tight group-hover:text-signal-ink"
+            >{projectName(prev)}</span
+          >
         </a>
-        <a href={projectHref(next)} class="group py-8 text-right sm:border-l sm:pl-6 rule">
-          <span class="meta">Dossier suivant →</span>
-          <span class="mt-2 block font-serif text-[2rem] leading-tight group-hover:text-signal-ink">{projectName(next)}</span>
+        <a href={projectHref(next)} class="rule group py-8 text-right sm:border-l sm:pl-6">
+          <span class="meta">Dossier suivant</span>
+          <span
+            class="stretch-75 mt-2 block text-[2rem] font-[760] leading-tight group-hover:text-signal-ink"
+            >{projectName(next)}</span
+          >
         </a>
       </nav>
     </div>

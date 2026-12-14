@@ -1,88 +1,238 @@
 ---
 import { PERSONAL_INFO, PROOFS } from '../utils/constants';
-const updated = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(new Date());
+import { getFlagships, projectHref, projectName } from '../utils/projects';
+
+const flagships = await getFlagships();
+
+// Topologie : la photo au centre, les six projets phares en couronne.
+const C = { x: 320, y: 222 };
+const angles = [-150, -90, -30, 30, 90, 150];
+const nodes = flagships.slice(0, 6).map((p, i) => {
+  const a = ((angles[i] ?? 0) * Math.PI) / 180;
+  const x = Math.round(C.x + Math.cos(a) * 240);
+  const y = Math.round(C.y + Math.sin(a) * 168);
+  return {
+    name: projectName(p),
+    kind: p.data.stack[0] ?? '',
+    href: projectHref(p),
+    x,
+    y,
+    path: `M${C.x} ${C.y} L${x} ${y}`,
+    delay: (i * 0.37).toFixed(2),
+    reverse: i % 2 === 1,
+  };
+});
 ---
 
-<section id="ouverture" aria-labelledby="hero-name" class="relative overflow-hidden">
-  <div class="frame">
-    <!-- Ligne de métadonnées du dossier -->
-    <div
-      class="meta flex flex-wrap items-center gap-x-6 gap-y-1 border-b py-4 rule"
-    >
-      <span><b class="font-medium text-signal-ink">§ 01</b> Ouverture</span>
-      <span>Dossier n° KH-2026</span>
-      <span>{PERSONAL_INFO.location}</span>
-      <span class="ml-auto">Mis à jour : {updated}</span>
-    </div>
+<section id="ouverture" aria-labelledby="hero-name" class="relative">
+  <div class="frame pt-10 sm:pt-14">
+    <p class="meta flex items-center gap-2">
+      <span class="inline-block h-2 w-2 rounded-full bg-ok" aria-hidden="true"></span>
+      {PERSONAL_INFO.availability}, depuis {PERSONAL_INFO.location}
+    </p>
 
-    <div class="grid gap-10 pb-16 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-8 lg:pb-24">
-      <div class="lg:col-span-8">
-        <p class="meta mb-6 flex items-center gap-3">
-          <span class="inline-block h-2 w-2 rounded-full bg-ok" aria-hidden="true"></span>
-          {PERSONAL_INFO.availability}
-        </p>
+    <h1 id="hero-name" class="rack-type mt-6 text-[clamp(3.3rem,11.2vw,11.5rem)]">
+      <span class="block">Tchuente Takodjou</span>
+      <span class="block">Krys Handy</span>
+    </h1>
 
-        <h1
-          id="hero-name"
-          class="font-serif text-[clamp(3.2rem,8.6vw,7.8rem)] leading-[0.86] tracking-[-0.025em]"
+    <div class="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-5">
+        <p
+          class="stretch-88 max-w-[24ch] text-[clamp(1.6rem,2.8vw,2.35rem)] font-[640] leading-[1.12] tracking-[-0.01em]"
         >
-          <span class="block">Tchuente Takodjou</span>
-          <span class="block italic text-ink-2">Krys Handy<span class="not-italic text-signal">.</span></span>
-        </h1>
-
-        <p class="mt-8 max-w-[34ch] font-serif text-[clamp(1.5rem,3vw,2.2rem)] leading-[1.15]">
           {PERSONAL_INFO.headline}
         </p>
-
-        <p class="mt-6 max-w-2xl text-[1.08rem] text-ink-2">
-          <span class="font-mono text-[0.82rem] uppercase tracking-[0.1em] text-ink">{PERSONAL_INFO.role}</span>
-          <br />
+        <p class="mt-6 max-w-[46ch] text-[1.08rem] text-ink-2">
           {PERSONAL_INFO.tagline}
         </p>
-
-        <div class="mt-10 flex flex-wrap gap-3">
-          <a href={PERSONAL_INFO.cvPath} download={PERSONAL_INFO.cvFileName} class="btn">
-            Télécharger le CV <span aria-hidden="true">↓</span>
-          </a>
-          <a href="#dossiers" class="btn-ghost">Lire les dossiers <span aria-hidden="true">→</span></a>
-          <button type="button" data-open-recruiter class="btn-ghost">
-            Résumé en 30 s
-          </button>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href={PERSONAL_INFO.cvPath} download={PERSONAL_INFO.cvFileName} class="btn"
+            >Télécharger le CV</a
+          >
+          <a href="#dossiers" class="btn-ghost">Voir les projets</a>
         </div>
+        <button type="button" data-open-recruiter class="link mt-5 text-[1rem] font-[560]">
+          Lire le résumé recruteur en 30 secondes
+        </button>
       </div>
 
-      <figure class="lg:col-span-4 lg:pt-3">
-        <div class="crop mx-auto max-w-[22rem] lg:max-w-none">
-          <img
-            src="/images/profile.webp"
-            alt={`Portrait de ${PERSONAL_INFO.displayName}`}
-            width="640"
-            height="640"
-            fetchpriority="high"
-            decoding="async"
-            class="aspect-[4/5] w-full object-cover grayscale contrast-[1.05] transition-[filter] duration-500 hover:grayscale-0"
-          />
-        </div>
-        <figcaption class="fig-caption">
-          <span class="text-ink">Fig. 00</span>
-          <span>L’auteur · Yaoundé, 2026</span>
+      <figure class="topology lg:col-span-7" data-topology>
+        <svg
+          viewBox="0 0 640 444"
+          class="h-auto w-full overflow-visible"
+          role="group"
+          aria-labelledby="topo-title"
+        >
+          <title id="topo-title">
+            Carte des projets phares reliés à Tchuente Takodjou Krys Handy
+          </title>
+          <defs>
+            <clipPath id="portrait-clip"><circle cx={C.x} cy={C.y} r="62"></circle></clipPath>
+          </defs>
+
+          {nodes.map(n => <path d={n.path} class="topo-link" />)}
+
+          {
+            nodes.map(n => (
+              <rect
+                class="topo-packet"
+                width="9"
+                height="9"
+                x="-4.5"
+                y="-4.5"
+                style={`offset-path: path('${n.path}'); animation-delay: ${n.delay}s; animation-direction: ${n.reverse ? 'reverse' : 'normal'};`}
+              />
+            ))
+          }
+
+          <circle cx={C.x} cy={C.y} r="70" class="topo-core-ring"></circle>
+          <image
+            href="/images/profile.webp"
+            x={C.x - 62}
+            y={C.y - 104}
+            width="124"
+            height="186"
+            preserveAspectRatio="xMidYMin slice"
+            clip-path="url(#portrait-clip)"
+          >
+            <title>Portrait de {PERSONAL_INFO.displayName}</title>
+          </image>
+
+          {
+            nodes.map(n => (
+              <a href={n.href} class="topo-node">
+                <rect x={n.x - 86} y={n.y - 26} width="172" height="52" rx="3" />
+                <text x={n.x - 74} y={n.y - 3} class="topo-name">
+                  {n.name}
+                </text>
+                <text x={n.x - 74} y={n.y + 15} class="topo-kind">
+                  {n.kind}
+                </text>
+              </a>
+            ))
+          }
+        </svg>
+        <figcaption class="mt-4 flex flex-wrap items-center justify-between gap-4">
+          <p class="meta max-w-[44ch]" data-topology-status aria-live="polite">
+            Chaque nœud ouvre un projet. Coupez le réseau : le site, lui, continue de fonctionner
+            hors ligne.
+          </p>
+          <button
+            type="button"
+            class="btn-ghost !px-4 !py-2 !text-[0.92rem]"
+            data-topology-toggle
+            aria-pressed="false"
+          >
+            Couper le réseau
+          </button>
         </figcaption>
       </figure>
     </div>
 
-    <!-- Preuves vérifiables (alignées sur le CV) -->
-    <ul class="grid grid-cols-2 border-t rule-strong lg:grid-cols-4" aria-label="Preuves">
+    <ul
+      class="rule-strong mt-20 grid grid-cols-2 gap-y-8 border-t pt-8 lg:grid-cols-4"
+      aria-label="En bref"
+    >
       {
-        PROOFS.map((p, i) => (
-          <li
-            class={`border-b py-6 pr-4 rule lg:border-b-0 ${i % 2 === 1 ? 'pl-4 lg:pl-6' : 'lg:pl-6'} ${i > 0 ? 'lg:border-l' : '!pl-0'} ${i % 2 === 1 ? 'border-l lg:border-l' : ''}`}
-          >
-            <span class="block font-serif text-[clamp(2rem,4vw,3rem)] leading-none">{p.value}</span>
-            <span class="mt-3 block text-[0.95rem] font-medium">{p.label}</span>
-            <span class="meta mt-1 block">{p.detail}</span>
+        PROOFS.map(p => (
+          <li class="pr-6">
+            <span class="stretch-62 block text-[clamp(2.4rem,4.4vw,3.6rem)] font-[820] uppercase leading-none">
+              {p.value}
+            </span>
+            <span class="mt-3 block font-[600]">{p.label}</span>
+            <span class="meta mt-0.5 block">{p.detail}</span>
           </li>
         ))
       }
     </ul>
   </div>
 </section>
+
+<style>
+  .topo-link {
+    fill: none;
+    stroke: rgb(var(--signal-ink));
+    stroke-width: 1.6;
+    transition:
+      stroke 0.4s,
+      stroke-dasharray 0.4s;
+  }
+  .topo-packet {
+    fill: rgb(var(--signal));
+    stroke: rgb(var(--ink));
+    stroke-width: 1;
+    offset-rotate: 0deg;
+    animation: travel 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  @keyframes travel {
+    from {
+      offset-distance: 0%;
+    }
+    to {
+      offset-distance: 100%;
+    }
+  }
+  .topo-core-ring {
+    fill: rgb(var(--paper));
+    stroke: rgb(var(--ink));
+    stroke-width: 1.6;
+  }
+  .topo-node rect {
+    fill: rgb(var(--paper));
+    stroke: rgb(var(--ink));
+    stroke-width: 1.4;
+    transition: fill 0.2s;
+  }
+  .topo-node:hover rect,
+  .topo-node:focus-visible rect {
+    fill: rgb(var(--signal));
+  }
+  .topo-node:focus-visible {
+    outline: none;
+  }
+  .topo-node:focus-visible rect {
+    stroke-width: 3;
+  }
+  .topo-name {
+    font: 700 15px var(--font-sans);
+    font-stretch: 80%;
+    fill: rgb(var(--ink));
+  }
+  .topo-node:hover .topo-name,
+  .topo-node:hover .topo-kind {
+    fill: rgb(26 32 30);
+  }
+  .topo-kind {
+    font: 450 11.5px var(--font-sans);
+    font-stretch: 88%;
+    fill: rgb(var(--ink-2));
+  }
+  /* Réseau coupé : les liens tombent, les projets restent atteignables. */
+  [data-cut] .topo-link {
+    stroke: rgb(var(--ink-3));
+    stroke-dasharray: 3 6;
+  }
+  [data-cut] .topo-packet {
+    animation-play-state: paused;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+</style>
+
+<script>
+  const fig = document.querySelector<HTMLElement>('[data-topology]');
+  const btn = fig?.querySelector<HTMLButtonElement>('[data-topology-toggle]');
+  const status = fig?.querySelector<HTMLElement>('[data-topology-status]');
+  const initial = status?.textContent ?? '';
+  btn?.addEventListener('click', () => {
+    if (!fig || !status) return;
+    const cut = !fig.hasAttribute('data-cut');
+    fig.toggleAttribute('data-cut', cut);
+    btn.setAttribute('aria-pressed', String(cut));
+    btn.textContent = cut ? 'Rétablir le réseau' : 'Couper le réseau';
+    status.textContent = cut
+      ? 'Réseau coupé. Les six projets restent accessibles, tout comme le CV : ce site est disponible hors ligne.'
+      : initial;
+  });
+</script>

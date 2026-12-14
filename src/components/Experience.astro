@@ -1,35 +1,35 @@
 ---
 import { getCollection } from 'astro:content';
-import { EXPERIENCE_TYPES } from '../utils/constants';
 
 const experience = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
 const month = (ym: string) =>
-  new Intl.DateTimeFormat('fr-FR', { month: 'short', year: 'numeric' }).format(new Date(`${ym}-01T12:00:00`));
-const typeLabel = (k: string) => EXPERIENCE_TYPES.find(t => t.key === k)?.label ?? k;
+  new Intl.DateTimeFormat('fr-FR', { month: 'short', year: 'numeric' }).format(
+    new Date(`${ym}-01T12:00:00`)
+  );
 ---
 
 <section id="parcours" class="section" aria-labelledby="parcours-title">
   <div class="frame">
     <div class="section-head">
-      <p class="section-mark"><b>§ 06</b> — Parcours</p>
-      <h2 id="parcours-title" class="section-title">Journal de bord, <em>le plus récent d’abord.</em></h2>
+      <h2 id="parcours-title" class="section-title">Parcours</h2>
     </div>
 
-    <ol class="border-t rule-strong">
+    <ol class="rule-strong border-t">
       {
         experience.map(exp => (
-          <li class="reveal grid gap-4 border-b py-9 rule lg:grid-cols-12 lg:gap-8">
+          <li class="reveal rule grid gap-4 border-b py-9 lg:grid-cols-12 lg:gap-8">
             <div class="lg:col-span-3">
-              <p class="font-mono text-[0.85rem] text-ink">
+              <p class="stretch-88 text-[0.85rem] text-ink">
                 <time datetime={exp.data.startDate}>{month(exp.data.startDate)}</time>
-                {' → '}
+                {' – '}
                 {exp.data.current ? (
                   <span class="text-signal-ink">aujourd’hui</span>
                 ) : (
-                  exp.data.endDate && <time datetime={exp.data.endDate}>{month(exp.data.endDate)}</time>
+                  exp.data.endDate && (
+                    <time datetime={exp.data.endDate}>{month(exp.data.endDate)}</time>
+                  )
                 )}
               </p>
-              <p class="meta mt-2">{typeLabel(exp.data.type)}</p>
             </div>
             <div class="lg:col-span-9">
               <h3 class="text-[1.35rem] font-semibold leading-snug">{exp.data.role}</h3>
@@ -40,13 +40,16 @@ const typeLabel = (k: string) => EXPERIENCE_TYPES.find(t => t.key === k)?.label 
               <ul class="mt-4 max-w-3xl space-y-1.5">
                 {exp.data.achievements.map(a => (
                   <li class="relative pl-6 text-[0.98rem]">
-                    <span class="absolute left-0 text-ink-3" aria-hidden="true">—</span>
+                    <span
+                      class="absolute left-0 top-[0.7em] h-[3px] w-3 bg-signal"
+                      aria-hidden="true"
+                    />
                     {a}
                   </li>
                 ))}
               </ul>
               {exp.data.stack && (
-                <p class="mt-4 font-mono text-[0.78rem] text-ink-3">{exp.data.stack.join(' / ')}</p>
+                <p class="stretch-88 mt-4 text-[0.86rem] text-ink-3">{exp.data.stack.join(', ')}</p>
               )}
             </div>
           </li>

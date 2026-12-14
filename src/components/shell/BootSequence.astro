@@ -7,7 +7,7 @@ const lines: [string, string][] = [
   ['kh-os', 'démarrage du dossier technique'],
   ['cache', 'pages, polices et CV mis en cache local'],
   ['réseau', 'non requis — lecture hors-ligne disponible'],
-  ['dossiers', `${projectCount} projets indexés · 6 phares`],
+  ['dossiers', `${projectCount} projets indexés, 6 phares`],
   ['prêt', 'bienvenue'],
 ];
 ---
@@ -18,16 +18,22 @@ const lines: [string, string][] = [
     data-boot
     aria-hidden="true"
   >
-    <div class="w-full max-w-xl font-mono text-[0.8rem] leading-7 sm:text-[0.88rem]">
+    <div class="stretch-88 w-full max-w-xl text-[0.8rem] leading-7 sm:text-[0.88rem]">
       {
         lines.map(([k, v], i) => (
           <p class="boot-line" style={`--d:${i * 120}ms`}>
-            <span class="opacity-50">[{String(i * 0.12 + 0.01).slice(0, 4).padEnd(4, '0')}]</span>{' '}
+            <span class="opacity-50">
+              [
+              {String(i * 0.12 + 0.01)
+                .slice(0, 4)
+                .padEnd(4, '0')}
+              ]
+            </span>{' '}
             <span class={i === lines.length - 1 ? 'text-signal' : ''}>{k.padEnd(9, ' ')}</span> {v}
           </p>
         ))
       }
-      <p class="mt-6 text-[0.7rem] uppercase tracking-[0.14em] opacity-50">Cliquer ou Échap pour passer</p>
+      <p class="mt-6 text-[0.86rem] opacity-50">Cliquer ou Échap pour passer</p>
     </div>
   </div>
 </template>

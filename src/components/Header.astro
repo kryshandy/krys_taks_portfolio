@@ -4,19 +4,21 @@ import OfflineStatus from './shell/OfflineStatus.astro';
 import ThemeToggle from './ThemeToggle.astro';
 ---
 
-<header
-  class="sticky top-0 z-50 border-b bg-paper/95 supports-[backdrop-filter]:bg-paper/90"
-  style="border-color: rgb(var(--rule) / 0.85)"
->
+<header class="sticky top-0 z-50 border-b bg-paper" style="border-color: rgb(var(--rule) / 0.85)">
   <div class="frame flex h-16 items-center gap-4">
-    <a href="/" class="group flex items-center gap-3" aria-label={`${PERSONAL_INFO.displayName} — accueil`}>
+    <a
+      href="/"
+      class="group flex items-center gap-3"
+      aria-label={`${PERSONAL_INFO.displayName} — accueil`}
+    >
       <span
-        class="grid h-9 w-9 place-items-center border border-ink font-serif text-[1.15rem] leading-none transition-colors group-hover:bg-ink group-hover:text-paper"
+        class="stretch-62 grid h-9 w-9 place-items-center rounded-[3px] bg-ink text-[1.05rem] font-[860] leading-none text-paper transition-colors group-hover:bg-signal-ink"
         aria-hidden="true">{PERSONAL_INFO.monogram}</span
       >
       <span class="hidden flex-col leading-tight md:flex">
-        <span class="text-[0.92rem] font-semibold tracking-tight">{PERSONAL_INFO.displayName}</span>
-        <span class="meta !text-[0.62rem]">Dossier technique · 2026</span>
+        <span class="stretch-88 text-[0.98rem] font-[680] tracking-tight"
+          >{PERSONAL_INFO.displayName}</span
+        >
       </span>
     </a>
 
@@ -40,18 +42,20 @@ import ThemeToggle from './ThemeToggle.astro';
       <button
         type="button"
         data-open-palette
-        class="hidden items-center gap-2 border px-2.5 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink-2 transition-colors hover:text-ink sm:inline-flex"
+        class="hidden items-center gap-2 rounded-[3px] border px-2.5 py-1.5 text-[0.86rem] text-ink-2 transition-colors hover:text-ink sm:inline-flex"
         style="border-color: rgb(var(--rule) / 0.3)"
         aria-label="Ouvrir la palette de commandes (Ctrl+K)"
         aria-keyshortcuts="Control+K Meta+K"
       >
         <span>Commandes</span>
-        <kbd class="border px-1 text-[0.65rem]" style="border-color: rgb(var(--rule) / 0.3)">⌘K</kbd>
+        <kbd
+          class="rounded-[2px] border px-1 text-[0.86rem]"
+          style="border-color: rgb(var(--rule) / 0.3)">⌘K</kbd
+        >
       </button>
 
-      <button type="button" data-open-recruiter class="btn !px-3 !py-2 !text-[0.68rem] sm:!px-4">
-        <span class="hidden sm:inline">Version recruteur</span><span class="sm:hidden">Recruteur</span>
-        <span class="text-signal" aria-hidden="true">· 30 s</span>
+      <button type="button" data-open-recruiter class="btn !px-3 !py-2 !text-[0.9rem] sm:!px-4">
+        <span class="hidden sm:inline">Résumé recruteur</span><span class="sm:hidden">Résumé</span>
       </button>
 
       <ThemeToggle />
@@ -85,7 +89,7 @@ import ThemeToggle from './ThemeToggle.astro';
                 </li>
               ))
             }
-            <li class="mt-1 border-t pt-1 rule">
+            <li class="rule mt-1 border-t pt-1">
               <a
                 href={PERSONAL_INFO.cvPath}
                 download={PERSONAL_INFO.cvFileName}

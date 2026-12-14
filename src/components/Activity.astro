@@ -14,33 +14,42 @@ const typeLabels: Record<string, string> = {
   certification: 'Certification',
 };
 const fmt = (d: string) =>
-  new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(`${d}T12:00:00`));
+  new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' }).format(
+    new Date(`${d}T12:00:00`)
+  );
 ---
 
 <section id="activite" class="section" aria-labelledby="activite-title">
   <div class="frame">
     <div class="section-head">
-      <p class="section-mark"><b>§ 08</b> — Journal</p>
-      <h2 id="activite-title" class="section-title">Jalons, distinctions <em>&amp; certifications.</em></h2>
+      <h2 id="activite-title" class="section-title">Jalons et certifications</h2>
     </div>
 
-    <ol class="border-t font-mono text-[0.86rem] rule-strong">
+    <ol class="stretch-88 rule-strong border-t text-[0.86rem]">
       {
         activities.map(a => (
-          <li class="reveal grid gap-2 border-b py-5 rule md:grid-cols-[9rem_9rem_1fr] md:gap-6">
-            <time datetime={a.data.date} class="text-ink-3">{fmt(a.data.date)}</time>
-            <span class={a.data.type === 'certification' ? 'uppercase tracking-[0.08em] text-signal-ink' : 'uppercase tracking-[0.08em] text-ink-3'}>
+          <li class="reveal rule grid gap-2 border-b py-5 md:grid-cols-[9rem_9rem_1fr] md:gap-6">
+            <time datetime={a.data.date} class="text-ink-3">
+              {fmt(a.data.date)}
+            </time>
+            <span
+              class={a.data.type === 'certification' ? 'font-[600] text-signal-ink' : 'text-ink-2'}
+            >
               {typeLabels[a.data.type] ?? a.data.type}
             </span>
             <div class="font-sans text-[1rem]">
               <p class="font-medium text-ink">
                 {a.data.url ? (
-                  <a href={a.data.url} class="link" target="_blank" rel="noopener">{a.data.title}</a>
+                  <a href={a.data.url} class="link" target="_blank" rel="noopener">
+                    {a.data.title}
+                  </a>
                 ) : (
                   a.data.title
                 )}
               </p>
-              {a.data.description && <p class="mt-1 text-[0.95rem] text-ink-2">{a.data.description}</p>}
+              {a.data.description && (
+                <p class="mt-1 text-[0.95rem] text-ink-2">{a.data.description}</p>
+              )}
             </div>
           </li>
         ))

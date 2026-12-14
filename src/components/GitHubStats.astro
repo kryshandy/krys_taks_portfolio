@@ -1,5 +1,4 @@
 ---
-
 interface GitHubUser {
   login: string;
   name: string;
@@ -61,9 +60,8 @@ const data = await fetchGitHubData();
 <section id="github" class="section" aria-labelledby="github-title">
   <div class="frame">
     <div class="section-head">
-      <p class="section-mark"><b>§ 08.1</b> — GitHub</p>
       <div class="lg:col-span-9">
-        <h2 id="github-title" class="section-title !text-[clamp(2rem,4.5vw,3.4rem)]">Le code, <em>en clair.</em></h2>
+        <h2 id="github-title" class="section-title !text-[clamp(2rem,4.5vw,3.4rem)]">Sur GitHub</h2>
         <p class="meta mt-4">Données de l’API GitHub, figées à chaque publication du site.</p>
       </div>
     </div>
@@ -71,50 +69,66 @@ const data = await fetchGitHubData();
     {
       data ? (
         <div class="grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <dl class="grid grid-cols-2 border-t rule-strong lg:col-span-4 lg:grid-cols-1">
+          <dl class="rule-strong grid grid-cols-2 border-t lg:col-span-4 lg:grid-cols-1">
             {[
               ['Dépôts publics', data.user.public_repos],
               ['Étoiles (6 récents)', data.totalStars],
               ['Forks (6 récents)', data.totalForks],
               ['Abonnés', data.user.followers],
             ].map(([k, v]) => (
-              <div class="border-b py-4 pr-3 rule">
+              <div class="rule border-b py-4 pr-3">
                 <dt class="meta">{k}</dt>
-                <dd class="mt-1 font-serif text-[2.4rem] leading-none">{v}</dd>
+                <dd class="stretch-75 mt-1 text-[2.4rem] font-[760] leading-none">{v}</dd>
               </div>
             ))}
           </dl>
           <div class="lg:col-span-8">
-            <p class="meta border-b pb-2 rule-strong">Dépôts récemment mis à jour</p>
+            <p class="meta rule-strong border-b pb-2">Dépôts récemment mis à jour</p>
             <ul>
               {data.repos.slice(0, 6).map(repo => (
-                <li class="border-b rule">
-                  <a href={repo.html_url} target="_blank" rel="noopener" class="group grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 py-4">
-                    <span class="font-mono text-[0.95rem] text-ink group-hover:text-signal-ink">{repo.name}</span>
+                <li class="rule border-b">
+                  <a
+                    href={repo.html_url}
+                    target="_blank"
+                    rel="noopener"
+                    class="group grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 py-4"
+                  >
+                    <span class="stretch-88 text-[0.95rem] text-ink group-hover:text-signal-ink">
+                      {repo.name}
+                    </span>
                     <span class="meta">{repo.language ?? '—'}</span>
-                    {repo.description && <span class="col-span-2 text-[0.95rem] text-ink-2">{repo.description}</span>}
+                    {repo.description && (
+                      <span class="col-span-2 text-[0.95rem] text-ink-2">{repo.description}</span>
+                    )}
                     <span class="meta col-span-2">
                       Mis à jour le {new Date(repo.updated_at).toLocaleDateString('fr-FR')}
-                      {repo.stargazers_count > 0 && ` · ${repo.stargazers_count} ★`}
+                      {repo.stargazers_count > 0 && `, ${repo.stargazers_count} ★`}
                     </span>
                   </a>
                 </li>
               ))}
             </ul>
             {data.languages.length > 0 && (
-              <p class="mt-6 font-mono text-[0.8rem] text-ink-3">
-                <span class="text-ink">Langages —</span> {data.languages.join(' / ')}
+              <p class="stretch-88 mt-6 text-[0.8rem] text-ink-3">
+                <span class="font-[600] text-ink">Langages :</span> {data.languages.join(', ')}
               </p>
             )}
-            <a href={`https://github.com/${data.user.login}`} target="_blank" rel="noopener me" class="link mt-6 inline-block font-medium">
-              Voir le profil GitHub ↗
+            <a
+              href={`https://github.com/${data.user.login}`}
+              target="_blank"
+              rel="noopener me"
+              class="link mt-6 inline-block font-medium"
+            >
+              Voir le profil GitHub
             </a>
           </div>
         </div>
       ) : (
-        <p class="border-t py-6 text-ink-2 rule-strong">
+        <p class="rule-strong border-t py-6 text-ink-2">
           Les statistiques GitHub n’ont pas pu être récupérées lors de la publication.{' '}
-          <a href="https://github.com/kryshandy" class="link" target="_blank" rel="noopener me">Voir le profil GitHub ↗</a>
+          <a href="https://github.com/kryshandy" class="link" target="_blank" rel="noopener me">
+            Voir le profil GitHub
+          </a>
         </p>
       )
     }

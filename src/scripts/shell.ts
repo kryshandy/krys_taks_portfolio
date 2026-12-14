@@ -38,7 +38,9 @@ function openDialog(id: string) {
 }
 
 function initDialogs() {
-  $$('[data-open-recruiter]').forEach(b => b.addEventListener('click', () => openDialog('recruiter-panel')));
+  $$('[data-open-recruiter]').forEach(b =>
+    b.addEventListener('click', () => openDialog('recruiter-panel'))
+  );
   $$('[data-open-palette]').forEach(b => b.addEventListener('click', () => openPalette()));
   // Fermer en cliquant sur le fond.
   $$<HTMLDialogElement>('dialog').forEach(d =>

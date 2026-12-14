@@ -6,12 +6,12 @@ const flagships = await getFlagships();
 const keyStack = [
   'Python / Django',
   'React / Next.js',
-  'Flutter · Kotlin',
-  'GitHub Actions · Docker',
-  'Windows Server · Linux',
-  'Cisco IOS · OSPF · VLAN',
-  'Odoo · PostgreSQL',
-  'OpenAPI · REST',
+  'Flutter, Kotlin',
+  'GitHub Actions, Docker',
+  'Windows Server, Linux',
+  'Cisco IOS, OSPF, VLAN',
+  'Odoo, PostgreSQL',
+  'OpenAPI, REST',
 ];
 ---
 
@@ -21,53 +21,57 @@ const keyStack = [
   class="m-0 ml-auto h-dvh max-h-dvh w-full max-w-[44rem] overflow-y-auto border-l bg-paper p-0 text-ink backdrop:bg-[rgb(var(--ink)/0.45)]"
   style="border-color: rgb(var(--ink))"
 >
-  <div class="flex items-center justify-between border-b px-6 py-4 rule-strong sm:px-10">
-    <p class="meta"><b class="font-medium text-signal-ink">Version recruteur</b> · lecture 30 s</p>
+  <div class="rule-strong flex items-center justify-between border-b px-6 py-4 sm:px-10">
+    <p class="meta"><b class="font-[650] text-ink">Résumé recruteur</b>, à lire en 30 secondes</p>
     <form method="dialog">
-      <button class="meta link-draw !text-ink" aria-label="Fermer la version recruteur">Fermer [Échap]</button>
+      <button class="meta link-draw !text-ink" aria-label="Fermer la version recruteur"
+        >Fermer (Échap)</button
+      >
     </form>
   </div>
 
   <div class="px-6 py-8 sm:px-10">
-    <h2 id="recruiter-title" class="font-serif text-[clamp(2.2rem,6vw,3.4rem)] leading-[0.95]">
+    <h2 id="recruiter-title" class="rack-type text-[clamp(2.6rem,8vw,4.2rem)]">
       {PERSONAL_INFO.displayName}
     </h2>
     <p class="mt-3 text-[1.05rem] text-ink-2">{PERSONAL_INFO.role}</p>
 
     <dl class="mt-8 grid gap-0 text-[0.98rem]">
-      <div class="grid grid-cols-[8.5rem_1fr] gap-4 border-t py-3 rule">
+      <div class="rule grid grid-cols-[8.5rem_1fr] gap-4 border-t py-3">
         <dt class="meta pt-1">Recherche</dt>
         <dd>{PERSONAL_INFO.seeking}</dd>
       </div>
-      <div class="grid grid-cols-[8.5rem_1fr] gap-4 border-t py-3 rule">
+      <div class="rule grid grid-cols-[8.5rem_1fr] gap-4 border-t py-3">
         <dt class="meta pt-1">Aujourd’hui</dt>
-        <dd>Intégrateur Odoo indépendant · cofondateur de Modulis · Bachelor 2 à Keyce</dd>
+        <dd>Intégrateur Odoo indépendant, cofondateur de Modulis, Bachelor 2 à Keyce</dd>
       </div>
-      <div class="grid grid-cols-[8.5rem_1fr] gap-4 border-t py-3 rule">
+      <div class="rule grid grid-cols-[8.5rem_1fr] gap-4 border-t py-3">
         <dt class="meta pt-1">Basé à</dt>
-        <dd>{PERSONAL_INFO.location} · {PERSONAL_INFO.languages.join(' · ')}</dd>
+        <dd>{PERSONAL_INFO.location}, {PERSONAL_INFO.languages.join(', ')}</dd>
       </div>
     </dl>
 
-    <h3 class="meta mt-10 border-b pb-2 rule-strong">Preuves</h3>
+    <h3 class="rule-strong mt-10 border-b pb-2 text-[1.05rem] font-[680]">Preuves</h3>
     <ul class="grid grid-cols-2 sm:grid-cols-4">
       {
         PROOFS.map(p => (
-          <li class="border-b py-4 pr-3 rule">
-            <span class="block font-serif text-[1.9rem] leading-none">{p.value}</span>
+          <li class="rule border-b py-4 pr-3">
+            <span class="stretch-75 block text-[1.9rem] font-[760] leading-none">{p.value}</span>
             <span class="mt-2 block text-[0.85rem] text-ink-2">{p.label}</span>
           </li>
         ))
       }
     </ul>
 
-    <h3 class="meta mt-10 border-b pb-2 rule-strong">Dossiers phares</h3>
+    <h3 class="rule-strong mt-10 border-b pb-2 text-[1.05rem] font-[680]">Dossiers phares</h3>
     <ol>
       {
-        flagships.map((p, i) => (
-          <li class="border-b rule">
-            <a href={projectHref(p)} class="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-3 py-3">
-              <span class="meta">{String(i + 1).padStart(2, '0')}</span>
+        flagships.map(p => (
+          <li class="rule border-b">
+            <a
+              href={projectHref(p)}
+              class="group grid grid-cols-[1fr_auto] items-baseline gap-3 py-3"
+            >
               <span>
                 <span class="font-semibold group-hover:text-signal-ink">{projectName(p)}</span>
                 <span class="block text-[0.88rem] text-ink-2">{p.data.description}</span>
@@ -79,16 +83,16 @@ const keyStack = [
       }
     </ol>
 
-    <h3 class="meta mt-10 border-b pb-2 rule-strong">Stack principale</h3>
-    <p class="mt-3 font-mono text-[0.85rem] leading-7 text-ink-2">{keyStack.join('  /  ')}</p>
+    <h3 class="rule-strong mt-10 border-b pb-2 text-[1.05rem] font-[680]">Stack principale</h3>
+    <p class="stretch-88 mt-3 text-[0.85rem] leading-7 text-ink-2">{keyStack.join(', ')}</p>
 
     <div class="mt-10 flex flex-wrap gap-3">
       <a href={PERSONAL_INFO.cvPath} download={PERSONAL_INFO.cvFileName} class="btn">
-        Télécharger le CV <span aria-hidden="true">↓</span>
+        Télécharger le CV
       </a>
       <a href={`mailto:${PERSONAL_INFO.email}`} class="btn-ghost">Écrire un e-mail</a>
       <a href={PERSONAL_INFO.phoneHref} class="btn-ghost">{PERSONAL_INFO.phone}</a>
-      <a href={PERSONAL_INFO.linkedin} class="btn-ghost" rel="noopener" target="_blank">LinkedIn ↗</a>
+      <a href={PERSONAL_INFO.linkedin} class="btn-ghost" rel="noopener" target="_blank">LinkedIn</a>
     </div>
   </div>
 </dialog>

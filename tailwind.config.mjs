@@ -14,9 +14,10 @@ const config = {
         ok: rgb('--ok'),
       },
       fontFamily: {
-        serif: ['var(--font-serif)'],
         sans: ['var(--font-sans)'],
-        mono: ['var(--font-mono)'],
+        // Une seule famille : « serif » et « mono » pointent volontairement sur Archivo.
+        serif: ['var(--font-sans)'],
+        mono: ['var(--font-sans)'],
       },
       maxWidth: {
         frame: 'var(--maxw)',

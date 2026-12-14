@@ -5,42 +5,43 @@ import { SKILL_CATEGORIES } from '../utils/constants';
 const skills = await getCollection('skills');
 const groups = SKILL_CATEGORIES.map(cat => ({
   ...cat,
-  items: skills.filter(s => s.data.category === cat.key).sort((a, b) => a.data.order - b.data.order),
+  items: skills
+    .filter(s => s.data.category === cat.key)
+    .sort((a, b) => a.data.order - b.data.order),
 })).filter(g => g.items.length > 0);
 ---
 
 <section id="competences" class="section" aria-labelledby="competences-title">
   <div class="frame">
     <div class="section-head">
-      <p class="section-mark"><b>§ 05</b> — Compétences</p>
       <div class="lg:col-span-9">
-        <h2 id="competences-title" class="section-title">Fiche de spécifications.</h2>
+        <h2 id="competences-title" class="section-title">Compétences</h2>
         <p class="mt-6 max-w-2xl text-[1.08rem] text-ink-2">
-          Pas de jauges ni de pourcentages : seulement des outils que j’ai réellement utilisés, regroupés comme sur
-          mon CV.
+          Uniquement des outils utilisés sur de vrais projets, regroupés comme sur mon CV.
         </p>
       </div>
     </div>
 
-    <div class="border-t rule-strong">
+    <div class="rule-strong border-t">
       {
-        groups.map((g, gi) => (
-          <div class="reveal grid gap-4 border-b py-7 rule lg:grid-cols-12 lg:gap-8">
+        groups.map(g => (
+          <div class="reveal rule grid gap-4 border-b py-7 lg:grid-cols-12 lg:gap-8">
             <div class="lg:col-span-3">
-              <p class="meta">{String(gi + 1).padStart(2, '0')}</p>
-              <h3 class="mt-1 text-[1.2rem] font-semibold">{g.label}</h3>
+              <h3 class="stretch-75 text-[1.6rem] font-[780] leading-tight">{g.label}</h3>
             </div>
             <div class="space-y-5 lg:col-span-9">
               {g.items.map(s => (
                 <div class="grid gap-2 md:grid-cols-[minmax(0,15rem)_1fr] md:gap-8">
                   <p class="font-medium">{s.data.name}</p>
                   <div>
-                    {s.data.description && <p class="text-[0.96rem] text-ink-2">{s.data.description}</p>}
+                    {s.data.description && (
+                      <p class="text-[0.96rem] text-ink-2">{s.data.description}</p>
+                    )}
                     {s.data.tags && (
-                      <p class="mt-2 font-mono text-[0.78rem] leading-6 text-ink-3">
+                      <p class="stretch-88 mt-2 text-[0.86rem] leading-6 text-ink-3">
                         {s.data.tags.map((t, i) => (
                           <>
-                            {i > 0 && <span aria-hidden="true"> / </span>}
+                            {i > 0 && <span aria-hidden="true">, </span>}
                             <span class="text-ink">{t}</span>
                           </>
                         ))}

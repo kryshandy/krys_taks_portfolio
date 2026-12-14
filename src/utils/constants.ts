@@ -7,10 +7,10 @@ export const PERSONAL_INFO = {
   givenName: 'Krys Handy',
   familyName: 'Tchuente Takodjou',
   monogram: 'KH',
-  role: 'Systèmes & réseaux · Développement full stack · CI/CD · Odoo',
+  role: 'Systèmes et réseaux, développement full stack, CI/CD et Odoo',
   headline: 'Je construis des systèmes qui tiennent debout, même quand le réseau tombe.',
   tagline:
-    "Je développe, intègre et automatise : applications web et mobiles, API REST et contrats OpenAPI, workflows CI/CD avec GitHub Actions, intégration Odoo.",
+    'Je développe, intègre et automatise : applications web et mobiles, API REST et contrats OpenAPI, workflows CI/CD avec GitHub Actions, intégration Odoo.',
   bioShort:
     'Étudiant en Bachelor 2 Informatique à Keyce (Yaoundé), orienté systèmes, réseaux et sécurité. Intégrateur Odoo indépendant, cofondateur de Modulis, 1er prix du Hackathon EEUEZ.',
   seoDescription:

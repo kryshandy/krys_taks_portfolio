@@ -10,7 +10,7 @@ export async function GET(context) {
   return rss({
     title: 'Tchuente Takodjou Krys Handy — Journal technique',
     description:
-      "Jalons de projets, missions, certifications et distinctions de Tchuente Takodjou Krys Handy : systèmes, réseaux, développement full stack et Odoo.",
+      'Jalons de projets, missions, certifications et distinctions de Tchuente Takodjou Krys Handy : systèmes, réseaux, développement full stack et Odoo.',
     site: context.site || 'https://kryshandy.com',
     items: sorted.slice(0, 20).map(activity => ({
       title: activity.data.title,

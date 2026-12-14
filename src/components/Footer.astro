@@ -5,23 +5,30 @@ const year = new Date().getFullYear();
 
 <footer class="border-t bg-ink text-paper" style="border-color: rgb(var(--ink))">
   <div class="frame py-16 sm:py-20">
-    <p class="font-serif text-[clamp(2.6rem,9vw,7.5rem)] leading-[0.9] tracking-[-0.015em]">
-      Fin du dossier.<br /><em class="text-paper/55">On en ouvre un ensemble ?</em>
+    <p
+      class="stretch-62 max-w-[16ch] text-[clamp(2.6rem,8vw,7rem)] font-[820] leading-[0.92] tracking-[-0.01em]"
+    >
+      Un stage, une alternance, une mission&nbsp;? Écrivez-moi.
     </p>
 
-    <div class="mt-14 grid gap-10 border-t pt-8 sm:grid-cols-3" style="border-color: rgb(var(--paper) / 0.2)">
+    <div
+      class="mt-14 grid gap-10 border-t pt-8 sm:grid-cols-3"
+      style="border-color: rgb(var(--paper) / 0.2)"
+    >
       <div>
-        <p class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-paper/50">Contact direct</p>
+        <p class="stretch-88 text-[0.86rem] text-paper/60">Contact direct</p>
         <ul class="mt-3 space-y-1.5">
           <li><a class="link" href={`mailto:${PERSONAL_INFO.email}`}>{PERSONAL_INFO.email}</a></li>
           <li><a class="link" href={PERSONAL_INFO.phoneHref}>{PERSONAL_INFO.phone}</a></li>
           <li>
-            <a class="link" href={PERSONAL_INFO.cvPath} download={PERSONAL_INFO.cvFileName}>CV — PDF</a>
+            <a class="link" href={PERSONAL_INFO.cvPath} download={PERSONAL_INFO.cvFileName}
+              >CV en PDF</a
+            >
           </li>
         </ul>
       </div>
       <nav aria-label="Plan du site">
-        <p class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-paper/50">Plan</p>
+        <p class="stretch-88 text-[0.86rem] text-paper/60">Plan</p>
         <ul class="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5">
           {
             NAV_ITEMS.map(n => (
@@ -35,13 +42,13 @@ const year = new Date().getFullYear();
         </ul>
       </nav>
       <div>
-        <p class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-paper/50">Ailleurs</p>
+        <p class="stretch-88 text-[0.86rem] text-paper/60">Ailleurs</p>
         <ul class="mt-3 space-y-1.5">
           {
             SOCIAL_LINKS.filter(s => s.name === 'GitHub' || s.name === 'LinkedIn').map(s => (
               <li>
                 <a class="link-draw" href={s.href} target="_blank" rel="noopener me">
-                  {s.name} ↗
+                  {s.name}
                 </a>
               </li>
             ))
@@ -51,10 +58,10 @@ const year = new Date().getFullYear();
     </div>
 
     <div
-      class="mt-14 flex flex-col gap-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/45 sm:flex-row sm:justify-between"
+      class="stretch-88 mt-14 flex flex-col gap-2 text-[0.84rem] text-paper/55 sm:flex-row sm:justify-between"
     >
-      <p>© {year} {PERSONAL_INFO.fullName} · {PERSONAL_INFO.location}</p>
-      <p>Statique · Hors-ligne · Aucun traceur</p>
+      <p>© {year} {PERSONAL_INFO.fullName}, {PERSONAL_INFO.location}</p>
+      <p>Site statique, consultable hors ligne, sans traceur.</p>
     </div>
   </div>
 </footer>

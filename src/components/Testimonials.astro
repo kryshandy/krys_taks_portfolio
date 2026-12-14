@@ -1,33 +1,34 @@
 ---
 import { getCollection } from 'astro:content';
 
-const testimonials = (await getCollection('testimonials')).sort((a, b) => a.data.order - b.data.order);
+const testimonials = (await getCollection('testimonials')).sort(
+  (a, b) => a.data.order - b.data.order
+);
 ---
 
 <section id="temoignages" class="section" aria-labelledby="temoignages-title">
   <div class="frame">
     <div class="section-head">
-      <p class="section-mark"><b>§ 09</b> — Témoignages</p>
-      <h2 id="temoignages-title" class="section-title">Ce qu’en disent <em>ceux qui ont travaillé avec moi.</em></h2>
+      <h2 id="temoignages-title" class="section-title">Témoignages</h2>
     </div>
 
-    <div class="grid border-t rule-strong lg:grid-cols-3">
+    <div class="rule-strong grid border-t lg:grid-cols-3">
       {
         testimonials.map((t, i) => (
-          <figure class={`reveal flex flex-col justify-between border-b py-10 rule lg:pr-8 ${i > 0 ? 'lg:border-l lg:pl-8' : ''}`}>
-            <blockquote class="font-serif text-[1.55rem] leading-[1.25]">
-              <span class="text-signal" aria-hidden="true">“</span>
+          <figure
+            class={`reveal rule flex flex-col justify-between border-b py-10 lg:pr-8 ${i > 0 ? 'lg:border-l lg:pl-8' : ''}`}
+          >
+            <blockquote class="stretch-88 text-[1.3rem] font-[520] leading-[1.4]">
               {t.data.content}
-              <span class="text-signal" aria-hidden="true">”</span>
             </blockquote>
-            <figcaption class="mt-8 border-t pt-4 rule">
+            <figcaption class="rule mt-8 border-t pt-4">
               <p class="font-semibold">{t.data.author}</p>
               <p class="text-[0.92rem] text-ink-2">
                 {t.data.role}
                 {t.data.company && `, ${t.data.company}`}
               </p>
               <p class="meta mt-2">
-                {t.data.project && `${t.data.project} · `}
+                {t.data.project && `${t.data.project}, `}
                 {t.data.date}
               </p>
             </figcaption>
