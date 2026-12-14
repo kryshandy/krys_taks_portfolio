@@ -1,11 +1,20 @@
 {
-  "category": "fullstack",
-  "name": "Développement Web Full-Stack",
+  "category": "dev",
+  "name": "Développement web",
   "level": 4,
   "years": 2,
-  "description": "Interfaces modernes et réactives en React, Astro et Tailwind CSS associées à des backends Node.js et Django robustes.",
+  "description": "Back-ends Python / Django et Laravel, front-ends React et Next.js, Node.js et Tailwind CSS.",
   "icon": "lucide:code",
-  "tags": ["React", "Node.js", "Django", "Astro", "Tailwind CSS", "WebSockets", "REST APIs"],
+  "tags": [
+    "Python",
+    "Django",
+    "Laravel",
+    "Node.js",
+    "React",
+    "Next.js",
+    "Tailwind CSS",
+    "Vite"
+  ],
   "featured": true,
-  "order": 2
+  "order": 3
 }

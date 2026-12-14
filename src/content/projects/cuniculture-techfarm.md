@@ -23,7 +23,7 @@ highlight: false
 client: 'Initiative Entrepreneuriale'
 teamSize: 2
 duration: 'En continu'
-order: 8
+order: 13
 ---
 
 ## L'innovation au service de la production réelle

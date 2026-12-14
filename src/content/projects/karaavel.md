@@ -19,12 +19,12 @@ metrics:
   - label: 'Applications clientes'
     value: 'Web & Mobile'
 repoUrl: 'https://github.com/naumur2017-del/Karaavel-Pro-Frontend'
-featured: false
+featured: true
 highlight: false
 client: 'Écosystème Naumur'
 teamSize: 3
 duration: 'En continu'
-order: 5
+order: 3
 ---
 
 ## Collaboration d'ingénierie logicielle

@@ -1,0 +1,8 @@
+{
+  "category": "data",
+  "name": "Analyse de données",
+  "description": "Exploration et restitution de données avec pandas, Streamlit et Excel / VBA.",
+  "tags": ["pandas", "Streamlit", "Excel", "VBA"],
+  "featured": false,
+  "order": 6
+}

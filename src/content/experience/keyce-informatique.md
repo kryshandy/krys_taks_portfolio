@@ -1,6 +1,6 @@
 ---
 company: 'Keyce Informatique — Yaoundé'
-role: 'Étudiant en Licence Informatique & Intelligence Artificielle'
+role: 'Étudiant en Bachelor Informatique (2e année)'
 type: 'internship'
 location: 'Yaoundé, Cameroun'
 startDate: '2025-10'
@@ -16,5 +16,5 @@ teamSize: 30
 highlights:
   - "Cursus d'élite IA & Informatique"
   - 'Orientation systèmes critiques & embarqué'
-order: 1
+order: 4
 ---

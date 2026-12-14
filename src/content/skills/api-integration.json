@@ -1,0 +1,8 @@
+{
+  "category": "api",
+  "name": "API & intégration",
+  "description": "Conception d'API REST et de contrats OpenAPI, intégration Firebase et API de paiement.",
+  "tags": ["OpenAPI", "Swagger", "API REST", "Contrats d'API", "Firebase", "API de paiement"],
+  "featured": true,
+  "order": 5
+}

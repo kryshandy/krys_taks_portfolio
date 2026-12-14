@@ -24,7 +24,7 @@ highlight: false
 client: 'CGA Naumur'
 teamSize: 2
 duration: '4 mois'
-order: 6
+order: 11
 ---
 
 ## Système d'Information & Gouvernance Financière

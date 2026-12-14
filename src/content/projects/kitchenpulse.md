@@ -20,12 +20,12 @@ metrics:
   - label: 'Rôles connectés'
     value: '4 interfaces'
 repoUrl: 'https://github.com/kryshandy/KitchenPulse'
-featured: true
+featured: false
 highlight: false
 client: 'Restauration moderne'
 teamSize: 2
 duration: '8 mois'
-order: 3
+order: 8
 ---
 
 ## L'enjeu opérationnel

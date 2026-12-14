@@ -24,7 +24,7 @@ highlight: false
 client: 'Laboratoire Technique & Travaux Dirigés'
 teamSize: 1
 duration: '6 mois'
-order: 7
+order: 12
 ---
 
 ## Rigueur Réseau & Sécurité Fondamentale

@@ -1,0 +1,8 @@
+{
+  "category": "erp",
+  "name": "Données & ERP",
+  "description": "Bases relationnelles et NoSQL, intégration Odoo et migration depuis Sage.",
+  "tags": ["PostgreSQL", "MySQL", "SQL", "NoSQL", "Odoo", "Sage"],
+  "featured": true,
+  "order": 7
+}

@@ -16,5 +16,5 @@ teamSize: 2
 highlights:
   - 'Inclusion sociale & accessibilité'
   - 'Sécurité humaine & résilience'
-order: 2
+order: 5
 ---

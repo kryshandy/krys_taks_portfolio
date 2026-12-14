@@ -24,7 +24,7 @@ highlight: true
 client: 'Projet Hackathon EEUEZ'
 teamSize: 3
 duration: '5 mois'
-order: 4
+order: 5
 ---
 
 ## Une victoire d'équipe au Hackathon EEUEZ

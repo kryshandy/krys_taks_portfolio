@@ -1,0 +1,8 @@
+{
+  "date": "2026-10-01",
+  "type": "milestone",
+  "title": "Lancement de l'activité d'intégrateur Odoo indépendant",
+  "description": "Paramétrage d'Odoo pour des supermarchés et migration Sage → Odoo de près de 2 000 articles.",
+  "tags": ["Odoo", "ERP", "Migration"],
+  "project": "Migration Sage → Odoo"
+}

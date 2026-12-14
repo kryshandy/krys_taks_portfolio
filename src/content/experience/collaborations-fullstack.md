@@ -17,5 +17,5 @@ teamSize: 4
 highlights:
   - 'Temps réel sous 50ms'
   - 'Sécurisation stricte des accès financiers'
-order: 3
+order: 6
 ---

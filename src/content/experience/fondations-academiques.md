@@ -17,5 +17,5 @@ teamSize: 1
 highlights:
   - 'Double diplôme GCE O-Level & A-Level'
   - 'Certification internationale de sécurité'
-order: 4
+order: 7
 ---

@@ -1,19 +1,20 @@
 {
-  "category": "reliability",
-  "name": "Réseaux Cisco & Cybersécurité",
+  "category": "network",
+  "name": "Réseaux & sécurité",
   "level": 4,
   "years": 2,
-  "description": "Configuration Cisco IOS (switches & routeurs, VLAN, OSPF), analyse de paquets Wireshark et certification OPSWAT CIP.",
+  "description": "Cisco IOS (VLAN, OSPF, ACL), services DNS / DHCP, analyse Wireshark, Kali, analyse de risques EBIOS et certification OPSWAT CIP.",
   "icon": "lucide:shield-check",
   "tags": [
     "Cisco IOS",
-    "Wireshark",
-    "OPSWAT CIP",
     "VLAN",
-    "TCP/IP",
-    "Sécurité Réseau",
-    "Google Cyber"
+    "OSPF",
+    "ACL",
+    "DNS / DHCP",
+    "Wireshark",
+    "Kali",
+    "EBIOS"
   ],
   "featured": true,
-  "order": 4
+  "order": 2
 }

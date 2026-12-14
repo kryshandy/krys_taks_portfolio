@@ -27,12 +27,12 @@ metrics:
   - label: 'Plateformes'
     value: 'iOS & Android'
 repoUrl: 'https://github.com/kryshandy/mysecure'
-featured: true
-highlight: true
+featured: false
+highlight: false
 client: 'Projet personnel de protection civile'
 teamSize: 1
 duration: '6 mois'
-order: 2
+order: 7
 ---
 
 ## Problématique de sécurité humaine

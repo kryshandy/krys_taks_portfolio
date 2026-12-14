@@ -1,0 +1,8 @@
+{
+  "category": "devops",
+  "name": "DevOps & CI/CD",
+  "description": "Workflows CI/CD avec GitHub Actions, conteneurs Docker, stratégie de branches et pull requests.",
+  "tags": ["GitHub Actions", "Docker", "Git", "GitHub", "Workflows CI/CD", "Branches & PR"],
+  "featured": true,
+  "order": 1
+}

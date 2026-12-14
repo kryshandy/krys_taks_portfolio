@@ -25,7 +25,7 @@ highlight: true
 client: 'Projet à fort impact social'
 teamSize: 2
 duration: 'En continu'
-order: 1
+order: 6
 ---
 
 ## Vision du projet

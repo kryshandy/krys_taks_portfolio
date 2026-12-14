@@ -1,0 +1,8 @@
+{
+  "category": "systems",
+  "name": "Systèmes & virtualisation",
+  "description": "Administration Linux et Windows Server, virtualisation avec Hyper-V, Proxmox, VMware et VirtualBox.",
+  "tags": ["Linux", "Ubuntu Server", "Windows Server", "Hyper-V", "Proxmox", "VMware", "VirtualBox"],
+  "featured": true,
+  "order": 2
+}

@@ -1,0 +1,8 @@
+{
+  "category": "collab",
+  "name": "Collaboration & design",
+  "description": "Outils de travail en équipe et de conception d'interfaces.",
+  "tags": ["Jira", "Confluence", "Slack", "Teams", "Google Workspace", "Figma", "Canva"],
+  "featured": false,
+  "order": 8
+}

@@ -1,34 +1,54 @@
+export const SITE_URL = 'https://kryshandy.com';
+
 export const PERSONAL_INFO = {
   fullName: 'TCHUENTE TAKODJOU KRYS HANDY',
-  displayName: 'Tchuente Krys Handy',
+  displayName: 'Krys Handy Tchuente',
+  givenName: 'Krys Handy',
+  familyName: 'Tchuente Takodjou',
   monogram: 'KH',
-  role: 'Concepteur Logiciel · Développeur Full-Stack & Mobile · IA Embarquée & Cybersécurité',
+  role: 'Systèmes & réseaux · Développement full stack · CI/CD · Odoo',
+  headline: 'Je construis des systèmes qui tiennent debout, même quand le réseau tombe.',
   tagline:
-    'Je conçois des architectures logicielles, des applications mobiles offline-first et des systèmes sécurisés à fort impact sociétal.',
+    "Je développe, intègre et automatise : applications web et mobiles, API REST et contrats OpenAPI, workflows CI/CD avec GitHub Actions, intégration Odoo.",
   bioShort:
-    'Étudiant en Informatique & Intelligence Artificielle à Keyce Informatique (Yaoundé), lauréat de compétitions technologiques (1er Prix Hackathon EEUEZ, Finaliste Panafricain GCD4F) et bâtisseur de solutions logicielles résilientes.',
+    'Étudiant en Bachelor 2 Informatique à Keyce (Yaoundé), orienté systèmes, réseaux et sécurité. Intégrateur Odoo indépendant, cofondateur de Modulis, 1er prix du Hackathon EEUEZ.',
+  seoDescription:
+    'Portfolio de Krys Handy Tchuente, développeur full stack et intégrateur Odoo à Yaoundé : systèmes, réseaux, CI/CD, API REST. Projets, CV et contact.',
   location: 'Yaoundé, Cameroun',
+  locality: 'Yaoundé',
+  country: 'CM',
   email: 'tchuentekryshandy@gmail.com',
   phone: '+237 655 08 09 13',
+  phoneHref: 'tel:+237655080913',
   phoneSecondary: '+237 659 46 66 76',
-  availability: 'Disponible pour stages, missions innovantes & collaborations tech',
+  availability: 'Ouvert aux stages, alternances et missions',
+  seeking:
+    'Un stage ou une mission en développement full stack, systèmes & réseaux ou intégration ERP, où livrer du concret dès la première semaine.',
   university: 'Keyce Informatique',
-  degree: 'Licence en Informatique & Intelligence Artificielle (2025 – Présent)',
+  degree: 'Bachelor Informatique — 2e année (2025 – aujourd’hui)',
+  languages: ['Français : courant', 'Anglais : professionnel'],
   github: 'https://github.com/kryshandy',
   githubUser: 'kryshandy',
   linkedin: 'https://linkedin.com/in/tchuentekryshandy',
-  cvPath: '/CV_TCHUENTE_KRYS_HANDY.pdf',
+  cvPath: '/CV_Krys_Handy_Tchuente.pdf',
+  cvFileName: 'CV_Krys_Handy_Tchuente.pdf',
 } as const;
 
+/** Faits vérifiables, alignés sur le CV — utilisés par l'ouverture et la version recruteur. */
+export const PROOFS = [
+  { value: '1er prix', label: 'Hackathon EEUEZ', detail: 'avec SanteCam' },
+  { value: 'Finale', label: 'Compétition GCD4F', detail: 'régionale africaine' },
+  { value: '≈ 2 000', label: 'articles migrés', detail: 'Sage → Odoo, client réel' },
+  { value: 'EBIOS', label: 'Certification 2026', detail: 'analyse de risques' },
+] as const;
+
 export const NAV_ITEMS = [
-  { label: 'Accueil', href: '#accueil' },
-  { label: 'Profil', href: '#profil' },
-  { label: 'Réalisations', href: '#realisations' },
-  { label: 'Compétences', href: '#competences' },
-  { label: 'Parcours', href: '#parcours' },
-  { label: 'Lab Résilience', href: '#lab' },
-  { label: 'Activité', href: '#activite' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Dossiers', href: '/#dossiers' },
+  { label: 'Profil', href: '/#profil' },
+  { label: 'Compétences', href: '/#competences' },
+  { label: 'Parcours', href: '/#parcours' },
+  { label: 'Lab', href: '/#lab' },
+  { label: 'Contact', href: '/#contact' },
 ] as const;
 
 export const SOCIAL_LINKS = [
@@ -59,12 +79,17 @@ export const SOCIAL_LINKS = [
 ] as const;
 
 export const SKILL_CATEGORIES = [
-  { key: 'fullstack', label: 'Web & Mobile Full-Stack', icon: 'lucide:smartphone' },
-  { key: 'ai', label: 'IA Embarquée & Offline-First', icon: 'lucide:brain' },
-  { key: 'reliability', label: 'Cybersécurité & Réseaux Cisco', icon: 'lucide:shield-check' },
-  { key: 'architecture', label: 'Architecture Logicielle', icon: 'lucide:layers' },
-  { key: 'cloud', label: 'Systèmes, Linux & DevOps', icon: 'lucide:terminal' },
-  { key: 'leadership', label: 'Leadership & Impact Civique', icon: 'lucide:award' },
+  { key: 'devops', label: 'DevOps & CI/CD' },
+  { key: 'systems', label: 'Systèmes' },
+  { key: 'network', label: 'Réseaux & sécurité' },
+  { key: 'dev', label: 'Développement' },
+  { key: 'api', label: 'API & intégration' },
+  { key: 'data', label: 'Analyse de données' },
+  { key: 'erp', label: 'Données & ERP' },
+  { key: 'collab', label: 'Collaboration & design' },
+  { key: 'architecture', label: 'Architecture logicielle' },
+  { key: 'ai', label: 'IA appliquée & offline-first' },
+  { key: 'leadership', label: 'Leadership & compétitions' },
 ] as const;
 
 export const PROJECT_TYPES = [
