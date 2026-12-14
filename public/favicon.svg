@@ -1,10 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <style>
-    .p { fill: #F2EFE8 } .i { fill: #14130F } .s { stroke: #14130F }
-    @media (prefers-color-scheme: dark) { .p { fill: #0E0E0C } .i { fill: #E8E4DA } .s { stroke: #E8E4DA } }
-  </style>
-  <rect class="p" width="100" height="100"/>
-  <rect class="s" x="7" y="7" width="86" height="86" fill="none" stroke-width="5"/>
-  <text class="i" x="50" y="66" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44">KH</text>
-  <rect x="72" y="72" width="11" height="11" fill="#FF4F1F"/>
+  <rect width="100" height="100" rx="14" fill="#1A201E"/>
+  <text x="50" y="63" text-anchor="middle" font-family="Archivo, Bahnschrift, 'Arial Narrow', Arial, sans-serif" font-weight="800" font-size="42" fill="#E3E5DF">KH</text>
+  <rect x="30" y="74" width="40" height="6" fill="#F0B90B"/>
 </svg>
