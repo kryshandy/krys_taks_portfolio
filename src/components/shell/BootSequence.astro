@@ -3,7 +3,7 @@
 // une seule fois par session, jamais sans JS, jamais sous prefers-reduced-motion.
 import { getCollection } from 'astro:content';
 const projectCount = (await getCollection('projects')).length;
-const lines = [
+const lines: [string, string][] = [
   ['kh-os', 'démarrage du dossier technique'],
   ['cache', 'pages, polices et CV mis en cache local'],
   ['réseau', 'non requis — lecture hors-ligne disponible'],

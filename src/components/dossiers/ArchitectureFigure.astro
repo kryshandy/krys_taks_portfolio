@@ -1,0 +1,232 @@
+---
+// Schéma d'architecture au trait, dessiné dans le style du site.
+// Les schémas décrivent uniquement ce que disent le CV et les fiches projets.
+interface Props {
+  slug: string;
+  title: string;
+  figNumber: string;
+}
+type N = { id: string; x: number; y: number; w?: number; label: string; sub?: string; accent?: boolean; dashed?: boolean };
+type Diagram = { nodes: N[]; edges: [string, string, string?][]; note?: string };
+
+const H = 46;
+const W = 132;
+
+const DIAGRAMS: Record<string, Diagram> = {
+  modulis: {
+    nodes: [
+      { id: 'nfc', x: 20, y: 40, label: 'Carte NFC', sub: 'geste physique' },
+      { id: 'profil', x: 234, y: 40, label: 'Profil pro', sub: 'page SEO', accent: true },
+      { id: 'otp', x: 234, y: 170, label: 'Vérification', sub: 'code OTP' },
+      { id: 'pay', x: 448, y: 40, label: 'Paiement', sub: 'API agrégateur' },
+      { id: 'web', x: 448, y: 170, label: 'Moteurs', sub: 'référencement' },
+    ],
+    edges: [
+      ['nfc', 'profil', 'ouvre'],
+      ['otp', 'profil', 'certifie'],
+      ['profil', 'pay'],
+      ['profil', 'web'],
+    ],
+    note: 'Profil → vérification → paiement → carte physique',
+  },
+  'odoo-migration': {
+    nodes: [
+      { id: 'sage', x: 20, y: 105, label: 'Sage', sub: 'système source', dashed: true },
+      { id: 'qa', x: 234, y: 105, label: 'Reprise + QA', sub: '≈ 2 000 articles', accent: true },
+      { id: 'stock', x: 448, y: 20, label: 'Stocks', sub: 'Odoo' },
+      { id: 'art', x: 448, y: 105, label: 'Articles', sub: 'Odoo' },
+      { id: 'pdv', x: 448, y: 190, label: 'Point de vente', sub: 'Odoo' },
+    ],
+    edges: [
+      ['sage', 'qa', 'extraction'],
+      ['qa', 'stock'],
+      ['qa', 'art'],
+      ['qa', 'pdv'],
+    ],
+    note: 'Aucun article ne passe sans contrôle',
+  },
+  karaavel: {
+    nodes: [
+      { id: 'mob', x: 20, y: 40, label: 'App Flutter', sub: 'mobile' },
+      { id: 'web', x: 20, y: 170, label: 'Front React', sub: 'web' },
+      { id: 'api', x: 234, y: 105, label: 'API REST', sub: 'Django REST', accent: true },
+      { id: 'db', x: 448, y: 105, label: 'PostgreSQL', sub: 'données' },
+    ],
+    edges: [
+      ['mob', 'api', 'HTTPS'],
+      ['web', 'api', 'HTTPS'],
+      ['api', 'db'],
+    ],
+    note: 'Domaines métier isolés · conteneurs Docker',
+  },
+  'infra-reseaux': {
+    nodes: [
+      { id: 'ad', x: 20, y: 20, label: 'Active Directory', sub: 'identités' },
+      { id: 'dns', x: 20, y: 105, label: 'DNS · DHCP', sub: 'services' },
+      { id: 'iis', x: 20, y: 190, label: 'IIS HTTPS', sub: '+ messagerie' },
+      { id: 'core', x: 234, y: 105, label: 'Routage OSPF', sub: 'multi-zones', accent: true },
+      { id: 'vlan', x: 448, y: 40, label: 'VLAN / service', sub: 'plan VLSM' },
+      { id: 'acl', x: 448, y: 170, label: 'ACL', sub: 'filtrage inter-zones' },
+    ],
+    edges: [
+      ['ad', 'core'],
+      ['dns', 'core'],
+      ['iis', 'core'],
+      ['core', 'vlan'],
+      ['core', 'acl'],
+    ],
+    note: 'Windows Server 2022 + réseau hospitalier (Packet Tracer)',
+  },
+  santecam: {
+    nodes: [
+      { id: 'pat', x: 20, y: 105, label: 'Patient', sub: 'symptômes' },
+      { id: 'ui', x: 180, y: 105, w: 110, label: 'Interface', sub: 'React' },
+      { id: 'api', x: 330, y: 105, w: 110, label: 'API', sub: 'FastAPI', accent: true },
+      { id: 'ia', x: 480, y: 30, w: 100, label: 'Moteur IA', sub: 'triage' },
+      { id: 'db', x: 480, y: 180, w: 100, label: 'Centres', sub: 'PostgreSQL' },
+    ],
+    edges: [
+      ['pat', 'ui'],
+      ['ui', 'api'],
+      ['api', 'ia'],
+      ['api', 'db'],
+    ],
+    note: 'Orientation vers le bon centre de santé',
+  },
+  voxia: {
+    nodes: [
+      { id: 'mic', x: 20, y: 105, w: 104, label: 'Voix', sub: 'utilisateur' },
+      { id: 'stt', x: 164, y: 105, w: 104, label: 'STT', sub: 'sur l’appareil' },
+      { id: 'nlp', x: 308, y: 105, w: 104, label: 'Contexte', sub: 'NLP local', accent: true },
+      { id: 'tts', x: 452, y: 105, w: 124, label: 'Synthèse', sub: 'vocale (TTS)' },
+      { id: 'room', x: 308, y: 210, w: 104, label: 'Room DB', sub: 'local' },
+      { id: 'net', x: 308, y: 10, w: 104, label: 'Réseau', sub: 'non requis', dashed: true },
+    ],
+    edges: [
+      ['mic', 'stt'],
+      ['stt', 'nlp'],
+      ['nlp', 'tts'],
+      ['nlp', 'room'],
+    ],
+    note: '100 % sur l’appareil · aucune requête réseau',
+  },
+};
+
+const { slug, title, figNumber } = Astro.props;
+const d = DIAGRAMS[slug];
+const nodes = d ? Object.fromEntries(d.nodes.map(n => [n.id, { ...n, w: n.w ?? W }])) : {};
+
+function anchor(a: N & { w: number }, b: N & { w: number }) {
+  const ac = { x: a.x + a.w / 2, y: a.y + H / 2 };
+  const bc = { x: b.x + b.w / 2, y: b.y + H / 2 };
+  if (Math.abs(bc.x - ac.x) > Math.abs(bc.y - ac.y)) {
+    const dir = Math.sign(bc.x - ac.x);
+    return { x1: ac.x + (dir * a.w) / 2, y1: ac.y, x2: bc.x - (dir * b.w) / 2, y2: bc.y };
+  }
+  const dir = Math.sign(bc.y - ac.y);
+  return { x1: ac.x, y1: ac.y + (dir * H) / 2, x2: bc.x, y2: bc.y - (dir * H) / 2 };
+}
+const markerId = `arrow-${slug}`;
+---
+
+{
+  d && (
+    <figure class="reveal">
+      <div class="crop border bg-paper-2/60 p-4 rule sm:p-6">
+        <svg
+          viewBox="0 0 600 260"
+          class="h-auto w-full text-ink"
+          role="img"
+          aria-labelledby={`fig-${slug}-t fig-${slug}-d`}
+        >
+          <title id={`fig-${slug}-t`}>{`Architecture — ${title}`}</title>
+          <desc id={`fig-${slug}-d`}>
+            {d.nodes.map(n => `${n.label} (${n.sub ?? ''})`).join(', ')}. {d.note}
+          </desc>
+          <defs>
+            <marker id={markerId} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="currentColor" />
+            </marker>
+          </defs>
+          {d.edges.map(([from, to, label]) => {
+            const a = nodes[from];
+            const b = nodes[to];
+            if (!a || !b) return null;
+            const p = anchor(a, b);
+            // Coude orthogonal pour les liaisons non alignées
+            const mx = (p.x1 + p.x2) / 2;
+            const path = p.y1 === p.y2 || p.x1 === p.x2
+              ? `M${p.x1} ${p.y1} L${p.x2} ${p.y2}`
+              : `M${p.x1} ${p.y1} H${mx} V${p.y2} H${p.x2}`;
+            return (
+              <g>
+                <path d={path} fill="none" stroke="currentColor" stroke-width="1.1" marker-end={`url(#${markerId})`} class="fig-edge" />
+                {label && (
+                  <text x={mx} y={Math.min(p.y1, p.y2) - 7} text-anchor="middle" class="fig-label">
+                    {label}
+                  </text>
+                )}
+              </g>
+            );
+          })}
+          {d.nodes.map(n => {
+            const w = n.w ?? W;
+            return (
+              <g>
+                <rect
+                  x={n.x}
+                  y={n.y}
+                  width={w}
+                  height={H}
+                  fill={n.accent ? 'rgb(var(--signal))' : 'rgb(var(--paper))'}
+                  stroke="currentColor"
+                  stroke-width="1.1"
+                  stroke-dasharray={n.dashed ? '4 3' : undefined}
+                />
+                <text x={n.x + 10} y={n.y + 19} class="fig-node" fill={n.accent ? 'rgb(20 19 15)' : 'currentColor'}>
+                  {n.label}
+                </text>
+                {n.sub && (
+                  <text x={n.x + 10} y={n.y + 35} class="fig-sub" fill={n.accent ? 'rgb(20 19 15)' : 'currentColor'}>
+                    {n.sub}
+                  </text>
+                )}
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+      <figcaption class="fig-caption">
+        <span class="text-ink">Fig. {figNumber}</span>
+        <span>Architecture — {title}{d.note ? ` · ${d.note}` : ''}</span>
+      </figcaption>
+    </figure>
+  )
+}
+
+<style>
+  .fig-node {
+    font: 600 13px var(--font-sans);
+  }
+  .fig-sub {
+    font: 400 10.5px var(--font-mono);
+    letter-spacing: 0.04em;
+    opacity: 0.75;
+  }
+  .fig-label {
+    font: 400 10px var(--font-mono);
+    letter-spacing: 0.06em;
+    fill: currentColor;
+    opacity: 0.7;
+  }
+  .fig-edge {
+    stroke-dasharray: 400;
+    stroke-dashoffset: 0;
+  }
+  :global(.js) .reveal:not(.is-in) .fig-edge {
+    stroke-dashoffset: 400;
+  }
+  :global(.js) .reveal.is-in .fig-edge {
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
+  }
+</style>

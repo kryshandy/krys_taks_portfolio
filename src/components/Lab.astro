@@ -1,79 +1,45 @@
 ---
-import { Icon } from 'astro-icon/components';
+// § 07 — Lab résilience : simulation de maillage (Dijkstra) — logique canvas conservée.
 ---
 
-<section id="lab" class="section bg-background">
-  <div class="container-premium">
-    <header class="mx-auto mb-16 max-w-3xl text-center">
-      <span
-        class="mb-4 inline-flex items-center gap-2 rounded-full border border-border/50 bg-surface/50 px-3 py-1 text-caption font-medium text-muted-foreground"
-      >
-        <Icon name="lucide:flask-conical" class="h-4 w-4 text-primary" aria-hidden="true" />
-        Lab Expérimental Interactif
-      </span>
-      <h2 class="mb-4 font-display text-display-md font-bold tracking-tight text-foreground">
-        Simulation de Maillage Résilient & Routage d'Urgence
-      </h2>
-      <p class="text-body-lg text-muted-foreground/90">
-        Illustration interactive de l'architecture offline-first utilisée dans VoxIA et Guardians
-        AI. Clique sur un nœud pour simuler une coupure de connexion : l'algorithme (Dijkstra)
-        recalcule instantanément une route de contournement pour délivrer le paquet d'alerte.
-      </p>
-    </header>
-
-    <div class="card-premium-elevated mx-auto max-w-5xl overflow-hidden rounded-3xl">
-      <div class="border-b border-border/40 bg-surface/40 p-6 sm:p-7">
-        <div class="mb-2 flex flex-wrap items-center justify-between gap-4">
-          <h3 class="flex items-center gap-2 text-heading-md font-bold text-foreground">
-            <Icon name="lucide:network" class="h-5 w-5 text-primary" />
-            Topologie de Réseau Mesh Autonome
-          </h3>
-          <div class="flex flex-wrap items-center gap-4 font-mono text-caption">
-            <span class="flex items-center gap-1.5">
-              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-              <span id="lab-active-nodes">8</span>/8 nœuds en ligne
-            </span>
-            <span class="flex items-center gap-1.5">
-              <span class="h-2.5 w-2.5 rounded-full bg-primary"></span>
-              <span id="lab-routed-count">0</span> paquets d'urgence acheminés
-            </span>
-          </div>
-        </div>
-        <p class="text-body-sm text-muted-foreground">
-          Clique sur un nœud pour simuler une panne réseau · Glisse un nœud pour tester l'adaptation
-          physique en direct.
+<section id="lab" class="section" aria-labelledby="lab-title">
+  <div class="frame">
+    <div class="section-head">
+      <p class="section-mark"><b>§ 07</b> — Lab résilience</p>
+      <div class="lg:col-span-9">
+        <h2 id="lab-title" class="section-title">Coupez un nœud. <em>Le message passe quand même.</em></h2>
+        <p class="mt-6 max-w-2xl text-[1.08rem] text-ink-2">
+          Démonstration interactive du principe qui guide mes systèmes : un réseau maillé où, à chaque panne,
+          l’algorithme de Dijkstra recalcule une route de contournement pour acheminer le paquet d’alerte.
         </p>
       </div>
-
-      <div class="relative h-[480px] bg-surface-sunken/90" id="mesh-canvas-container">
-        <canvas id="mesh-simulation" class="block h-full w-full cursor-default"></canvas>
-      </div>
-
-      <div
-        class="flex flex-wrap items-center justify-between gap-4 border-t border-border/40 bg-surface/50 p-4 sm:p-6"
-      >
-        <div class="flex items-center gap-3">
-          <button
-            id="mesh-reset-btn"
-            class="btn-primary flex items-center gap-1.5 px-4 py-2 text-caption"
-          >
-            <Icon name="lucide:rotate-ccw" class="h-4 w-4" />
-            Rétablir tous les nœuds
-          </button>
-          <button
-            id="mesh-fail-btn"
-            class="btn-outline flex items-center gap-1.5 px-4 py-2 text-caption"
-          >
-            <Icon name="lucide:alert-triangle" class="h-4 w-4 text-amber-400" />
-            Simuler coupure aléatoire
-          </button>
-        </div>
-        <div class="flex items-center gap-2 font-mono text-caption text-muted-foreground">
-          <span class="h-2 w-2 animate-ping rounded-full bg-primary"></span>
-          Algorithme Dijkstra actif · Latence de recalcul &lt; 2ms
-        </div>
-      </div>
     </div>
+
+    <figure class="crop border rule-strong">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b px-5 py-3 rule">
+        <p class="meta">Topologie maillée autonome · 8 nœuds</p>
+        <p class="meta flex flex-wrap gap-x-5">
+          <span><span id="lab-active-nodes" class="text-ink">8</span>/8 nœuds actifs</span>
+          <span><span id="lab-routed-count" class="text-signal-ink">0</span> paquets acheminés</span>
+        </p>
+      </div>
+      <div class="relative h-[420px] bg-paper-2/50 sm:h-[480px]" id="mesh-canvas-container">
+        <canvas
+          id="mesh-simulation"
+          class="block h-full w-full cursor-default"
+          role="img"
+          aria-label="Simulation d’un réseau maillé : cliquez un nœud pour le mettre en panne, la route se recalcule."
+        ></canvas>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-4 border-t px-5 py-4 rule">
+        <div class="flex flex-wrap gap-3">
+          <button id="mesh-reset-btn" type="button" class="btn !py-2">Rétablir les nœuds</button>
+          <button id="mesh-fail-btn" type="button" class="btn-ghost !py-2">Coupure aléatoire</button>
+        </div>
+        <p class="meta">Clic : panne · Glisser : déplacer un nœud</p>
+      </div>
+    </figure>
+    <p class="fig-caption"><span class="text-ink">Fig. 07</span><span>Routage d’urgence sur réseau dégradé</span></p>
   </div>
 </section>
 
@@ -296,6 +262,19 @@ import { Icon } from 'astro-icon/components';
       requestAnimationFrame(update);
     }
 
+    var tokens = {};
+    function readTokens() {
+      var cs = getComputedStyle(document.documentElement);
+      ['--ink', '--signal', '--paper', '--ok', '--ink-3'].forEach(function (k) {
+        tokens[k] = cs.getPropertyValue(k).trim();
+      });
+    }
+    function c(name, a) {
+      return 'rgb(' + tokens[name] + ' / ' + (a == null ? 1 : a) + ')';
+    }
+    readTokens();
+    document.addEventListener('themechange', readTokens);
+
     function draw() {
       ctx.clearRect(0, 0, width, height);
 
@@ -309,8 +288,8 @@ import { Icon } from 'astro-icon/components';
         ctx.beginPath();
         ctx.moveTo(n1.x, n1.y);
         ctx.lineTo(n2.x, n2.y);
-        ctx.strokeStyle = isLinkActive ? 'rgba(6, 182, 212, 0.25)' : 'rgba(239, 68, 68, 0.15)';
-        ctx.lineWidth = isLinkActive ? 2 : 1;
+        ctx.strokeStyle = isLinkActive ? c('--ink', 0.35) : c('--signal', 0.35);
+        ctx.lineWidth = 1;
         if (!isLinkActive) {
           ctx.setLineDash([4, 4]);
         } else {
@@ -334,12 +313,9 @@ import { Icon } from 'astro-icon/components';
           var py = nodeA.y + (nodeB.y - nodeA.y) * segProgress;
 
           ctx.beginPath();
-          ctx.arc(px, py, 5, 0, Math.PI * 2);
-          ctx.fillStyle = '#06b6d4';
-          ctx.shadowColor = '#06b6d4';
-          ctx.shadowBlur = 8;
+          ctx.rect(px - 4, py - 4, 8, 8);
+          ctx.fillStyle = c('--signal');
           ctx.fill();
-          ctx.shadowBlur = 0;
         }
       }
 
@@ -350,33 +326,33 @@ import { Icon } from 'astro-icon/components';
         ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
 
         if (!n.active) {
-          ctx.fillStyle = 'rgba(239, 68, 68, 0.15)';
-          ctx.strokeStyle = '#ef4444';
+          ctx.fillStyle = c('--paper');
+          ctx.strokeStyle = c('--signal');
         } else if (n.type === 'source') {
-          ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
-          ctx.strokeStyle = '#10b981';
+          ctx.fillStyle = c('--ink');
+          ctx.strokeStyle = c('--ink');
         } else if (n.type === 'dest') {
-          ctx.fillStyle = 'rgba(245, 158, 11, 0.25)';
-          ctx.strokeStyle = '#f59e0b';
+          ctx.fillStyle = c('--signal');
+          ctx.strokeStyle = c('--ink');
         } else {
-          ctx.fillStyle = 'rgba(6, 182, 212, 0.15)';
-          ctx.strokeStyle = '#06b6d4';
+          ctx.fillStyle = c('--paper');
+          ctx.strokeStyle = c('--ink');
         }
 
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 1.2;
         ctx.fill();
         ctx.stroke();
 
         // Node label
-        ctx.font = '600 11px system-ui, sans-serif';
-        ctx.fillStyle = n.active ? '#f3f4f6' : '#ef4444';
+        ctx.font = '500 10.5px "JetBrains Mono Variable", ui-monospace, monospace';
+        ctx.fillStyle = !n.active ? c('--signal') : c('--ink');
         ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(n.label, n.x, n.y);
+        ctx.textBaseline = 'top';
+        ctx.fillText(n.label.toUpperCase(), n.x, n.y + n.radius + 8);
 
         if (!n.active) {
-          ctx.strokeStyle = '#ef4444';
-          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = c('--signal');
+          ctx.lineWidth = 1.5;
           ctx.beginPath();
           ctx.moveTo(n.x - 8, n.y - 8);
           ctx.lineTo(n.x + 8, n.y + 8);

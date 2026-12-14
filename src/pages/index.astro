@@ -1,26 +1,31 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import Hero from '../components/Hero.astro';
-import Profile from '../components/Profile.astro';
 import Projects from '../components/Projects.astro';
+import Profile from '../components/Profile.astro';
 import Skills from '../components/Skills.astro';
 import Experience from '../components/Experience.astro';
 import Lab from '../components/Lab.astro';
 import Activity from '../components/Activity.astro';
+import GitHubStats from '../components/GitHubStats.astro';
 import Testimonials from '../components/Testimonials.astro';
 import Contact from '../components/Contact.astro';
-import GitHubStats from '../components/GitHubStats.astro';
 import { PERSONAL_INFO } from '../utils/constants';
+import { homeJsonLd } from '../utils/seo';
+
+const jsonLd = await homeJsonLd();
 ---
 
 <MainLayout
-  title={PERSONAL_INFO.fullName + ' — Concepteur Logiciel & IA'}
-  description={PERSONAL_INFO.bioShort}
-  canonical="https://kryshandy.com/"
+  title="Krys Handy Tchuente — Développeur full stack, systèmes & réseaux"
+  description={PERSONAL_INFO.seoDescription}
+  path="/"
+  ogType="profile"
+  jsonLd={jsonLd}
 >
   <Hero />
-  <Profile />
   <Projects />
+  <Profile />
   <Skills />
   <Experience />
   <Lab />

@@ -62,6 +62,10 @@
     color: rgb(var(--paper));
   }
 
+  [hidden] {
+    display: none !important;
+  }
+
   :focus-visible {
     outline: 2px solid rgb(var(--signal));
     outline-offset: 3px;

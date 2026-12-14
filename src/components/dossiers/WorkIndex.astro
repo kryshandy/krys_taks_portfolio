@@ -1,0 +1,49 @@
+---
+import { getIndexProjects, projectHref, projectName, ROLE_LABELS, STATUS_LABELS } from '../../utils/projects';
+import { PROJECT_TYPES } from '../../utils/constants';
+
+const projects = await getIndexProjects();
+const typeLabel = (k: string) => PROJECT_TYPES.find(t => t.key === k)?.label ?? k;
+---
+
+<div class="mt-20">
+  <div class="section-head !mb-8">
+    <p class="section-mark"><b>§ 03</b> — Index</p>
+    <h2 class="section-title !text-[clamp(2rem,4.5vw,3.4rem)]">Autres travaux <em>({projects.length})</em></h2>
+  </div>
+
+  <div class="hidden grid-cols-[4rem_1fr_9rem_9rem_2rem] gap-4 border-b pb-2 meta rule-strong md:grid">
+    <span>Année</span><span>Projet</span><span>Domaine</span><span>Statut</span><span></span>
+  </div>
+  <ul>
+    {
+      projects.map(p => (
+        <li class="border-b rule">
+          <details class="group">
+            <summary class="grid cursor-pointer list-none grid-cols-[3.5rem_1fr_1.5rem] items-baseline gap-4 py-4 md:grid-cols-[4rem_1fr_9rem_9rem_2rem] [&::-webkit-details-marker]:hidden">
+              <span class="meta">{p.data.year}</span>
+              <span class="text-[1.15rem] font-medium group-open:text-signal-ink">{projectName(p)}</span>
+              <span class="meta hidden md:inline">{typeLabel(p.data.type)}</span>
+              <span class="meta hidden md:inline">{STATUS_LABELS[p.data.status]}</span>
+              <span class="text-right font-mono text-ink-3 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <div class="grid gap-6 pb-8 md:grid-cols-[4rem_1fr] md:gap-4">
+              <span></span>
+              <div class="grid gap-6 lg:grid-cols-2">
+                <p class="text-ink-2">{p.data.description}</p>
+                <div>
+                  <p class="font-mono text-[0.78rem] leading-6 text-ink-3">
+                    <span class="text-ink">{ROLE_LABELS[p.data.role]} —</span> {p.data.stack.join(' / ')}
+                  </p>
+                  <a href={projectHref(p)} class="link mt-3 inline-block text-[0.95rem] font-medium">
+                    Ouvrir le dossier →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </details>
+        </li>
+      ))
+    }
+  </ul>
+</div>

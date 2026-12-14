@@ -36,7 +36,7 @@ export const PERSONAL_INFO = {
 
 /** Faits vérifiables, alignés sur le CV — utilisés par l'ouverture et la version recruteur. */
 export const PROOFS = [
-  { value: '1er prix', label: 'Hackathon EEUEZ', detail: 'avec SanteCam' },
+  { value: 'Lauréat', label: 'Hackathon EEUEZ', detail: '1er prix avec SanteCam' },
   { value: 'Finale', label: 'Compétition GCD4F', detail: 'régionale africaine' },
   { value: '≈ 2 000', label: 'articles migrés', detail: 'Sage → Odoo, client réel' },
   { value: 'EBIOS', label: 'Certification 2026', detail: 'analyse de risques' },

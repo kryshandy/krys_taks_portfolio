@@ -1,172 +1,121 @@
 ---
-import { Icon } from 'astro-icon/components';
 import { PERSONAL_INFO } from '../utils/constants';
+
+const channels = [
+  { k: 'E-mail', v: PERSONAL_INFO.email, href: `mailto:${PERSONAL_INFO.email}` },
+  { k: 'Téléphone', v: PERSONAL_INFO.phone, href: PERSONAL_INFO.phoneHref },
+  { k: 'LinkedIn', v: 'in/tchuentekryshandy', href: PERSONAL_INFO.linkedin, ext: true },
+  { k: 'GitHub', v: 'github.com/kryshandy', href: PERSONAL_INFO.github, ext: true },
+  { k: 'CV', v: PERSONAL_INFO.cvFileName, href: PERSONAL_INFO.cvPath, download: true },
+];
+const subjects = [
+  'Opportunité de stage / alternance',
+  'Mission : développement full stack',
+  'Mission : intégration ou migration Odoo',
+  'Systèmes, réseaux ou CI/CD',
+  'Autre échange professionnel',
+];
 ---
 
-<section id="contact" class="section bg-surface/30">
-  <div class="container-premium">
-    <header class="mx-auto mb-16 max-w-3xl text-center">
-      <span
-        class="mb-4 inline-flex items-center gap-2 rounded-full border border-border/50 bg-surface/50 px-3 py-1 text-caption font-medium text-muted-foreground"
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="frame">
+    <div class="section-head">
+      <p class="section-mark"><b>§ 10</b> — Contact</p>
+      <div class="lg:col-span-9">
+        <h2 id="contact-title" class="section-title">Un poste, une mission, <em>une question ?</em></h2>
+        <p class="mt-6 max-w-2xl text-[1.08rem] text-ink-2">
+          Stage, alternance ou mission : le plus rapide reste l’e-mail ou le téléphone.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid gap-14 lg:grid-cols-12 lg:gap-8">
+      <dl class="border-t rule-strong lg:col-span-5">
+        {
+          channels.map(c => (
+            <div class="grid grid-cols-[7rem_1fr] items-baseline gap-4 border-b py-4 rule">
+              <dt class="meta">{c.k}</dt>
+              <dd class="min-w-0 break-words text-[1.05rem]">
+                <a
+                  href={c.href}
+                  class="link"
+                  {...(c.ext ? { target: '_blank', rel: 'noopener me' } : {})}
+                  {...(c.download ? { download: PERSONAL_INFO.cvFileName } : {})}
+                >
+                  {c.v}
+                </a>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <form
+        class="lg:col-span-6 lg:col-start-7"
+        action={`mailto:${PERSONAL_INFO.email}`}
+        method="post"
+        enctype="text/plain"
+        data-contact-form
       >
-        <Icon name="lucide:mail" class="h-4 w-4 text-primary" aria-hidden="true" />
-        Me Contacter
-      </span>
-      <h2 class="mb-4 font-display text-display-md font-bold tracking-tight text-foreground">
-        Construisons l'avenir ensemble
-      </h2>
-      <p class="text-body-lg text-muted-foreground/90">
-        Ouvert aux opportunités de stage, alternance, projets d'ingénierie logicielle et
-        collaborations à fort impact.
-      </p>
-    </header>
-
-    <div class="mx-auto grid max-w-5xl gap-8 lg:grid-cols-2">
-      <div class="card-premium-elevated p-6 sm:p-8">
-        <h3 class="mb-6 text-heading-md font-bold text-foreground">M'envoyer un message direct</h3>
-        <form
-          id="contact-form"
-          class="space-y-5"
-          action="mailto:tchuentekryshandy@gmail.com"
-          method="GET"
-          enctype="text/plain"
-        >
-          <div class="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label for="name" class="label-premium">Votre Nom</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                required
-                class="input-premium"
-                placeholder="Nom et prénom"
-              />
-            </div>
-            <div>
-              <label for="email" class="label-premium">Votre Adresse Email</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                required
-                class="input-premium"
-                placeholder="nom@exemple.com"
-              />
-            </div>
+        <fieldset class="grid gap-6">
+          <legend class="meta mb-2">Ou rédiger un message (ouvre votre messagerie)</legend>
+          <div class="grid gap-6 sm:grid-cols-2">
+            <label class="grid gap-2">
+              <span class="meta">Nom</span>
+              <input name="nom" required autocomplete="name" class="field" />
+            </label>
+            <label class="grid gap-2">
+              <span class="meta">Entreprise</span>
+              <input name="entreprise" autocomplete="organization" class="field" />
+            </label>
           </div>
-
-          <div>
-            <label for="subject" class="label-premium">Objet de la demande</label>
-            <select id="subject" name="subject" required class="input-premium">
-              <option value="">Sélectionnez un motif</option>
-              <option value="Opportunité de Stage / Alternance"
-                >Opportunité de Stage / Alternance</option
-              >
-              <option value="Projet Mobile ou IA Offline-First"
-                >Projet Mobile ou IA Offline-First</option
-              >
-              <option value="Développement Web Full-Stack">Développement Web Full-Stack</option>
-              <option value="Audit Réseau ou Cybersécurité">Audit Réseau ou Cybersécurité</option>
-              <option value="Collaboration ou Autre">Autre échange professionnel</option>
+          <label class="grid gap-2">
+            <span class="meta">Objet</span>
+            <select name="objet" required class="field">
+              {subjects.map(s => <option>{s}</option>)}
             </select>
-          </div>
-
-          <div>
-            <label for="message" class="label-premium">Votre Message</label>
-            <textarea
-              id="message"
-              name="body"
-              required
-              rows="5"
-              class="input-premium resize-y"
-              placeholder="Détaillez votre projet, vos objectifs ou votre proposition..."
-            ></textarea>
-          </div>
-
-          <button
-            type="submit"
-            class="btn-primary flex w-full items-center justify-center gap-2 sm:w-auto"
-          >
-            <Icon name="lucide:send" class="h-4 w-4" />
-            Envoyer mon message
-          </button>
-        </form>
-      </div>
-
-      <div class="space-y-6">
-        <div class="card-premium p-6 sm:p-8">
-          <h3 class="mb-4 flex items-center gap-2 text-heading-sm font-bold text-foreground">
-            <Icon name="lucide:file-text" class="h-5 w-5 text-primary" />
-            Curriculum Vitae Officiel
-          </h3>
-          <p class="mb-5 text-body-sm leading-relaxed text-muted-foreground">
-            Téléchargez mon CV complet au format PDF contenant mon parcours académique, mes
-            réalisations et mes certifications détaillées.
-          </p>
-          <a
-            href={PERSONAL_INFO.cvPath}
-            download
-            class="group flex items-center gap-3.5 rounded-xl border border-primary/30 bg-primary/10 p-4 transition-all hover:bg-primary/20"
-          >
-            <div
-              class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/20 text-primary"
-            >
-              <Icon
-                name="lucide:download"
-                class="h-6 w-6 transition-transform group-hover:scale-110"
-              />
-            </div>
-            <div class="flex-1">
-              <p class="text-body-sm font-bold text-foreground">CV — Tchuente Krys Handy</p>
-              <p class="font-mono text-caption text-muted-foreground">Format PDF · Mis à jour</p>
-            </div>
-            <Icon name="lucide:arrow-right" class="h-4 w-4 text-primary" />
-          </a>
-        </div>
-
-        <div class="card-premium p-6 sm:p-8">
-          <h3 class="mb-4 flex items-center gap-2 text-heading-sm font-bold text-foreground">
-            <Icon name="lucide:phone-call" class="h-5 w-5 text-primary" />
-            Liaison Directe
-          </h3>
-          <div class="space-y-3.5">
-            <a
-              href={'mailto:' + PERSONAL_INFO.email}
-              class="flex items-center gap-3 rounded-xl border border-border/40 bg-surface/60 p-3 transition-colors hover:border-primary/40"
-            >
-              <Icon name="lucide:mail" class="h-5 w-5 shrink-0 text-primary" />
-              <div class="truncate">
-                <span class="block text-caption text-muted-foreground">Email</span>
-                <span class="truncate text-body-sm font-medium text-foreground"
-                  >{PERSONAL_INFO.email}</span
-                >
-              </div>
-            </a>
-            <a
-              href={'tel:' + PERSONAL_INFO.phone}
-              class="flex items-center gap-3 rounded-xl border border-border/40 bg-surface/60 p-3 transition-colors hover:border-primary/40"
-            >
-              <Icon name="lucide:phone" class="h-5 w-5 shrink-0 text-primary" />
-              <div>
-                <span class="block text-caption text-muted-foreground">Téléphone / WhatsApp</span>
-                <span class="text-body-sm font-medium text-foreground">{PERSONAL_INFO.phone}</span>
-              </div>
-            </a>
-            <div
-              class="flex items-center gap-3 rounded-xl border border-border/40 bg-surface/60 p-3"
-            >
-              <Icon name="lucide:map-pin" class="h-5 w-5 shrink-0 text-primary" />
-              <div>
-                <span class="block text-caption text-muted-foreground">Localisation</span>
-                <span class="text-body-sm font-medium text-foreground"
-                  >{PERSONAL_INFO.location}</span
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+          </label>
+          <label class="grid gap-2">
+            <span class="meta">Message</span>
+            <textarea name="message" required rows="5" class="field resize-y"></textarea>
+          </label>
+          <div><button class="btn" type="submit">Préparer l’e-mail →</button></div>
+        </fieldset>
+      </form>
     </div>
   </div>
 </section>
+
+<style>
+  .field {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid rgb(var(--ink) / 0.6);
+    background: transparent;
+    padding: 0.5rem 0;
+    font-size: 1.05rem;
+    color: rgb(var(--ink));
+    border-radius: 0;
+  }
+  .field:focus {
+    outline: none;
+    border-bottom-color: rgb(var(--signal));
+    box-shadow: 0 1px 0 rgb(var(--signal));
+  }
+  select.field option {
+    background: rgb(var(--paper));
+  }
+</style>
+
+<script>
+  // Compose un e-mail propre (objet + corps) au lieu de l'encodage brut du formulaire.
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  form?.addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const get = (k: string) => String(fd.get(k) ?? '').trim();
+    const subject = `${get('objet')} — ${get('nom')}${get('entreprise') ? ` (${get('entreprise')})` : ''}`;
+    const body = `${get('message')}\n\n— ${get('nom')}${get('entreprise') ? `, ${get('entreprise')}` : ''}`;
+    location.href = `${form.action.split('?')[0]}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

@@ -1,147 +1,88 @@
 ---
-import { Icon } from 'astro-icon/components';
-import { PERSONAL_INFO, SOCIAL_LINKS } from '../utils/constants';
+import { PERSONAL_INFO, PROOFS } from '../utils/constants';
+const updated = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(new Date());
 ---
 
-<section
-  id="accueil"
-  class="relative flex min-h-[90vh] items-center justify-center overflow-hidden py-16 sm:py-24 lg:py-28"
->
-  <div
-    class="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,hsl(var(--primary)/0.12),transparent),radial-gradient(ellipse_60%_40%_at_100%_100%,hsl(var(--accent)/0.08),transparent)]"
-    aria-hidden="true"
-  >
-  </div>
-
-  <div class="container-premium relative z-10">
-    <div class="mx-auto max-w-4xl text-center">
-      <div
-        class="mb-8 inline-flex items-center gap-2.5 rounded-full border border-border/40 bg-surface/60 px-4 py-1.5 shadow-sm backdrop-blur-md"
-      >
-        <span class="relative flex h-2.5 w-2.5">
-          <span
-            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"
-          ></span>
-          <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
-        </span>
-        <span class="text-caption font-semibold tracking-wide text-foreground">
-          {PERSONAL_INFO.availability}
-        </span>
-      </div>
-
-      <h1 class="mb-6 font-display text-display-xl font-extrabold tracking-tight text-foreground">
-        <span class="block">{PERSONAL_INFO.fullName}</span>
-      </h1>
-
-      <p class="mx-auto mb-6 max-w-3xl text-balance text-display-sm font-semibold text-foreground">
-        {PERSONAL_INFO.role}
-      </p>
-
-      <p
-        class="mx-auto mb-10 max-w-2xl text-pretty text-body-lg leading-relaxed text-muted-foreground/90"
-      >
-        {PERSONAL_INFO.bioShort}
-      </p>
-
-      <div class="mb-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
-        <a href="#realisations" class="btn-primary w-full sm:w-auto">
-          <Icon name="lucide:folder-kanban" class="h-4 w-4" aria-hidden="true" />
-          Explorer mes réalisations
-        </a>
-        <a href={PERSONAL_INFO.cvPath} download class="btn-secondary w-full sm:w-auto">
-          <Icon name="lucide:download" class="h-4 w-4" aria-hidden="true" />
-          Télécharger mon CV (PDF)
-        </a>
-        <a href="#contact" class="btn-outline w-full sm:w-auto">
-          <Icon name="lucide:mail" class="h-4 w-4" aria-hidden="true" />
-          Me contacter
-        </a>
-      </div>
-
-      <div
-        class="mb-12 flex flex-wrap items-center justify-center gap-3 sm:gap-4"
-        role="list"
-        aria-label="Liens réseaux"
-      >
-        {
-          SOCIAL_LINKS.map(social => (
-            <a
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={social.label}
-              class="group flex items-center gap-2 rounded-xl border border-border/40 bg-surface/50 px-3.5 py-2 text-muted-foreground transition-all duration-200 ease-smooth hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
-              role="listitem"
-            >
-              <Icon
-                name={social.icon}
-                class="h-4 w-4 transition-transform group-hover:scale-110"
-                aria-hidden="true"
-              />
-              <span class="text-caption font-semibold">{social.name}</span>
-            </a>
-          ))
-        }
-      </div>
-
-      <div
-        class="flex flex-wrap items-center justify-center gap-2.5 text-caption text-muted-foreground"
-      >
-        <span
-          class="flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3 py-1.5 font-medium text-accent"
-        >
-          <Icon name="lucide:trophy" class="h-3.5 w-3.5" aria-hidden="true" />
-          1er Prix Hackathon EEUEZ
-        </span>
-        <span
-          class="flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1.5 font-medium text-primary"
-        >
-          <Icon name="lucide:globe" class="h-3.5 w-3.5" aria-hidden="true" />
-          Finaliste Africain GCD4F
-        </span>
-        <span
-          class="flex items-center gap-1.5 rounded-full border border-border/50 bg-surface/50 px-3 py-1.5 font-medium"
-        >
-          <Icon name="lucide:cpu" class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-          IA Offline-First (VoxIA)
-        </span>
-        <span
-          class="flex items-center gap-1.5 rounded-full border border-border/50 bg-surface/50 px-3 py-1.5 font-medium"
-        >
-          <Icon name="lucide:shield-check" class="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
-          Certifié OPSWAT CIP
-        </span>
-        <span
-          class="flex items-center gap-1.5 rounded-full border border-border/50 bg-surface/50 px-3 py-1.5 font-medium"
-        >
-          <Icon
-            name="lucide:graduation-cap"
-            class="h-3.5 w-3.5 text-amber-400"
-            aria-hidden="true"
-          />
-          Keyce Informatique (Licence IA)
-        </span>
-      </div>
-
-      <!-- Key Metrics Bar -->
-      <div class="mx-auto mt-12 grid max-w-2xl grid-cols-2 gap-4 md:grid-cols-4">
-        <div class="rounded-xl border border-border/40 bg-surface/60 p-4">
-          <div class="font-display text-heading-lg font-bold text-primary">100%</div>
-          <div class="text-caption text-muted-foreground">Offline-First</div>
-        </div>
-        <div class="rounded-xl border border-border/40 bg-surface/60 p-4">
-          <div class="font-display text-heading-lg font-bold text-accent">&lt;150ms</div>
-          <div class="text-caption text-muted-foreground">Latence IA</div>
-        </div>
-        <div class="rounded-xl border border-border/40 bg-surface/60 p-4">
-          <div class="font-display text-heading-lg font-bold text-emerald-400">8</div>
-          <div class="text-caption text-muted-foreground">Projets livrés</div>
-        </div>
-        <div class="rounded-xl border border-border/40 bg-surface/60 p-4">
-          <div class="font-display text-heading-lg font-bold text-sky-400">3</div>
-          <div class="text-caption text-muted-foreground">Certifications</div>
-        </div>
-      </div>
+<section id="ouverture" aria-labelledby="hero-name" class="relative overflow-hidden">
+  <div class="frame">
+    <!-- Ligne de métadonnées du dossier -->
+    <div
+      class="meta flex flex-wrap items-center gap-x-6 gap-y-1 border-b py-4 rule"
+    >
+      <span><b class="font-medium text-signal-ink">§ 01</b> Ouverture</span>
+      <span>Dossier n° KH-2026</span>
+      <span>{PERSONAL_INFO.location}</span>
+      <span class="ml-auto">Mis à jour : {updated}</span>
     </div>
+
+    <div class="grid gap-10 pb-16 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-8 lg:pb-24">
+      <div class="lg:col-span-8">
+        <p class="meta mb-6 flex items-center gap-3">
+          <span class="inline-block h-2 w-2 rounded-full bg-ok" aria-hidden="true"></span>
+          {PERSONAL_INFO.availability}
+        </p>
+
+        <h1
+          id="hero-name"
+          class="font-serif text-[clamp(3.6rem,13vw,10.5rem)] leading-[0.84] tracking-[-0.025em]"
+        >
+          <span class="block">Krys Handy</span>
+          <span class="block italic text-ink-2">Tchuente<span class="not-italic text-signal">.</span></span>
+        </h1>
+
+        <p class="mt-8 max-w-[34ch] font-serif text-[clamp(1.5rem,3vw,2.2rem)] leading-[1.15]">
+          {PERSONAL_INFO.headline}
+        </p>
+
+        <p class="mt-6 max-w-2xl text-[1.08rem] text-ink-2">
+          <span class="font-mono text-[0.82rem] uppercase tracking-[0.1em] text-ink">{PERSONAL_INFO.role}</span>
+          <br />
+          {PERSONAL_INFO.tagline}
+        </p>
+
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href={PERSONAL_INFO.cvPath} download={PERSONAL_INFO.cvFileName} class="btn">
+            Télécharger le CV <span aria-hidden="true">↓</span>
+          </a>
+          <a href="#dossiers" class="btn-ghost">Lire les dossiers <span aria-hidden="true">→</span></a>
+          <button type="button" data-open-recruiter class="btn-ghost">
+            Résumé en 30 s
+          </button>
+        </div>
+      </div>
+
+      <figure class="lg:col-span-4 lg:pt-3">
+        <div class="crop mx-auto max-w-[22rem] lg:max-w-none">
+          <img
+            src="/images/profile.webp"
+            alt={`Portrait de ${PERSONAL_INFO.displayName}`}
+            width="640"
+            height="640"
+            fetchpriority="high"
+            decoding="async"
+            class="aspect-[4/5] w-full object-cover grayscale contrast-[1.05] transition-[filter] duration-500 hover:grayscale-0"
+          />
+        </div>
+        <figcaption class="fig-caption">
+          <span class="text-ink">Fig. 00</span>
+          <span>L’auteur · Yaoundé, 2026</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Preuves vérifiables (alignées sur le CV) -->
+    <ul class="grid grid-cols-2 border-t rule-strong lg:grid-cols-4" aria-label="Preuves">
+      {
+        PROOFS.map((p, i) => (
+          <li
+            class={`border-b py-6 pr-4 rule lg:border-b-0 ${i % 2 === 1 ? 'pl-4 lg:pl-6' : 'lg:pl-6'} ${i > 0 ? 'lg:border-l' : '!pl-0'} ${i % 2 === 1 ? 'border-l lg:border-l' : ''}`}
+          >
+            <span class="block font-serif text-[clamp(2rem,4vw,3rem)] leading-none">{p.value}</span>
+            <span class="mt-3 block text-[0.95rem] font-medium">{p.label}</span>
+            <span class="meta mt-1 block">{p.detail}</span>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>

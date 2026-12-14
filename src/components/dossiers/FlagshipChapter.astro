@@ -1,0 +1,89 @@
+---
+import ArchitectureFigure from './ArchitectureFigure.astro';
+import { projectHref, projectName, ROLE_LABELS, STATUS_LABELS, type Project } from '../../utils/projects';
+
+interface Props {
+  entry: Project;
+  index: number;
+}
+const { entry, index } = Astro.props;
+const d = entry.data;
+const num = String(index + 1).padStart(2, '0');
+const name = projectName(entry);
+const flip = index % 2 === 1;
+const period = d.duration ?? String(d.year);
+---
+
+<article
+  class="border-t py-14 rule-strong sm:py-20"
+  data-flagship={name}
+  aria-labelledby={`dossier-${entry.slug}`}
+>
+  <header class="mb-10 grid gap-6 lg:grid-cols-12">
+    <div class="lg:col-span-3">
+      <p class="font-serif text-[clamp(4rem,9vw,7rem)] leading-[0.8] text-ink/15" aria-hidden="true">
+        {num}
+      </p>
+      <p class="meta mt-3">Dossier {num} / 06</p>
+    </div>
+    <div class="lg:col-span-9">
+      <p class="meta mb-3 flex flex-wrap gap-x-5 gap-y-1">
+        <span class="text-signal-ink">{STATUS_LABELS[d.status]}</span>
+        <span>{ROLE_LABELS[d.role]}</span>
+        <span>{period}</span>
+        {d.client && <span>{d.client}</span>}
+      </p>
+      <h3 id={`dossier-${entry.slug}`} class="font-serif text-[clamp(2.4rem,5.5vw,4.4rem)] leading-[0.95] tracking-[-0.01em]">
+        <a href={projectHref(entry)} class="hover:text-signal-ink">{name}</a>
+      </h3>
+      <p class="mt-5 max-w-3xl text-[1.12rem] leading-relaxed text-ink-2">{d.description}</p>
+    </div>
+  </header>
+
+  <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
+    <div class={`lg:col-span-5 ${flip ? 'lg:order-2 lg:col-start-8' : ''}`}>
+      <dl class="text-[0.98rem]">
+        <div class="grid gap-1 border-t py-4 rule sm:grid-cols-[7rem_1fr] sm:gap-4">
+          <dt class="meta pt-1">Problème</dt>
+          <dd class="text-ink-2">{d.problem}</dd>
+        </div>
+        <div class="grid gap-1 border-t py-4 rule sm:grid-cols-[7rem_1fr] sm:gap-4">
+          <dt class="meta pt-1">Solution</dt>
+          <dd class="text-ink-2">{d.solution}</dd>
+        </div>
+        <div class="grid gap-1 border-t py-4 rule sm:grid-cols-[7rem_1fr] sm:gap-4">
+          <dt class="meta pt-1 text-signal-ink">Impact</dt>
+          <dd class="font-medium text-ink">{d.impact}</dd>
+        </div>
+      </dl>
+
+      {
+        d.metrics && d.metrics.length > 0 && (
+          <ul class="mt-2 grid grid-cols-2 border-t rule-strong sm:grid-cols-3">
+            {d.metrics.map(m => (
+              <li class="border-b py-4 pr-3 rule">
+                <span class="block font-serif text-[1.7rem] leading-none">{m.value}</span>
+                <span class="meta mt-2 block">{m.label}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      <p class="mt-6 font-mono text-[0.78rem] leading-6 text-ink-3">
+        <span class="text-ink">Stack —</span>
+        {d.stack.join(' / ')}
+      </p>
+
+      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem]">
+        <a href={projectHref(entry)} class="link font-medium">Lire le dossier complet →</a>
+        {d.demoUrl && <a href={d.demoUrl} class="link-draw text-ink-2" target="_blank" rel="noopener">Voir en ligne ↗</a>}
+        {d.repoUrl && <a href={d.repoUrl} class="link-draw text-ink-2" target="_blank" rel="noopener">Code source ↗</a>}
+      </p>
+    </div>
+
+    <div class={`lg:col-span-7 ${flip ? 'lg:order-1 lg:col-start-1 lg:row-start-1' : 'lg:col-start-6'}`}>
+      <ArchitectureFigure slug={entry.slug} title={name} figNumber={`${num}.1`} />
+    </div>
+  </div>
+</article>
