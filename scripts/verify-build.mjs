@@ -22,7 +22,8 @@ check(existsSync(join('public', CV.slice(1))), `public${CV} manquant`);
 for (const f of FORBIDDEN) check(!home.includes(f), `Affirmation retirée encore présente : « ${f} »`);
 
 // Les 6 dossiers phares, dans l'ordre (repérés par data-flagship).
-const flagshipOrder = [...home.matchAll(/data-flagship="([^"]+)"/g)].map(m => m[1]);
+const decode = t => t.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/&amp;/g, '&');
+const flagshipOrder = [...home.matchAll(/data-flagship="([^"]+)"/g)].map(m => decode(m[1]));
 check(
   JSON.stringify(flagshipOrder) === JSON.stringify(FLAGSHIPS),
   `Ordre des dossiers phares : attendu ${FLAGSHIPS.join(' / ')}, obtenu ${flagshipOrder.join(' / ') || '(aucun)'}`
@@ -51,6 +52,11 @@ check(slugs.every(s => sw.includes(`/projets/${s}/`)), 'Le service worker ne pr�
 check(/<title>[^<]{20,70}<\/title>/.test(home), 'Titre de page absent ou hors 20–70 caractères');
 check(/<meta name="description" content="[^"]{70,170}"/.test(home), 'Meta description absente ou hors 70–170 caractères');
 check(home.includes('"@type":"Person"'), 'JSON-LD Person absent');
+const FULL_NAME = 'Tchuente Takodjou Krys Handy';
+check(/<title>Tchuente Takodjou Krys Handy/.test(home), 'Le titre de l\'accueil ne commence pas par le nom complet');
+check(home.includes(`"name":"${FULL_NAME}"`), 'JSON-LD : name ≠ nom complet');
+check(/<h1[^>]*>[\s\S]*Tchuente Takodjou[\s\S]*Krys Handy[\s\S]*<\/h1>/.test(home), 'Le <h1> ne contient pas le nom complet');
+check(home.includes(`content="${FULL_NAME},`), 'La meta description ne commence pas par le nom complet');
 check(home.includes('og:image') && existsSync(join(DIST, 'og', 'default.png')), 'Image Open Graph absente');
 check((home.match(/<h1[\s>]/g) || []).length === 1, "L'accueil doit avoir exactement un <h1>");
 check(existsSync(join(DIST, '404.html')), 'Page 404 absente');

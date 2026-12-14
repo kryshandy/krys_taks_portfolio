@@ -12,7 +12,7 @@ export function personJsonLd(): Record<string, unknown> {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: PERSONAL_INFO.displayName,
-    alternateName: PERSONAL_INFO.fullName,
+    alternateName: ['Krys Handy Tchuente', 'Krys Handy', 'Tchuente Krys', PERSONAL_INFO.fullName],
     givenName: PERSONAL_INFO.givenName,
     familyName: PERSONAL_INFO.familyName,
     jobTitle: 'Développeur full stack · Systèmes & réseaux · Intégrateur Odoo',

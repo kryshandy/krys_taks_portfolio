@@ -1,0 +1,39 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { getFlagships, projectHref, projectName } from '../utils/projects';
+
+const flagships = await getFlagships();
+---
+
+<MainLayout
+  title="Page introuvable (404) — Tchuente Takodjou Krys Handy"
+  description="Cette page n’existe pas ou plus. Retrouvez les dossiers techniques, le CV et le contact de Tchuente Takodjou Krys Handy."
+  path="/404/"
+  noIndex
+>
+  <section class="frame py-20 sm:py-28">
+    <p class="meta border-b pb-4 rule"><b class="font-medium text-signal-ink">Erreur 404</b> · Ressource introuvable</p>
+    <h1 class="mt-10 font-serif text-[clamp(3.4rem,11vw,9rem)] leading-[0.85] tracking-[-0.02em]">
+      Ce dossier<br /><em class="text-ink-2">n’est pas classé ici.</em>
+    </h1>
+    <p class="mt-8 max-w-xl text-[1.1rem] text-ink-2">
+      Le lien est peut-être ancien. Voici les dossiers phares, ou revenez à l’accueil.
+    </p>
+    <ul class="mt-10 border-t rule-strong">
+      {
+        flagships.map((p, i) => (
+          <li class="border-b rule">
+            <a href={projectHref(p)} class="group flex items-baseline gap-4 py-4">
+              <span class="meta">{String(i + 1).padStart(2, '0')}</span>
+              <span class="text-[1.1rem] font-medium group-hover:text-signal-ink">{projectName(p)}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-10 flex flex-wrap gap-3">
+      <a href="/" class="btn">Retour à l’accueil</a>
+      <button type="button" data-open-palette class="btn-ghost">Chercher (⌘K)</button>
+    </p>
+  </section>
+</MainLayout>

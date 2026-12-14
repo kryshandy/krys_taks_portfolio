@@ -2,13 +2,20 @@
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-/fonts/*
-  Cache-Control: public, max-age=31536000, immutable
+/og/*
+  Cache-Control: public, max-age=86400
 
-/CV_TCHUENTE_KRYS_HANDY.pdf
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+
+/CV_Krys_Handy_Tchuente.pdf
   Cache-Control: public, max-age=3600
+  Content-Disposition: inline; filename="CV_Krys_Handy_Tchuente.pdf"

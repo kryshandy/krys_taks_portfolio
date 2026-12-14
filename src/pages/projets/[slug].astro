@@ -43,7 +43,13 @@ const num = String(index + 1).padStart(2, '0');
 const typeLabel = PROJECT_TYPES.find(t => t.key === d.type)?.label ?? d.type;
 
 // Titre SEO : 50–60 caractères visés, sans dépasser ~65.
-const seoTitle = `${name} — ${typeLabel} | Krys Handy Tchuente`.slice(0, 68);
+const seoTitle = (() => {
+  const suffix = ' | Tchuente Takodjou Krys Handy';
+  let stack = d.stack.slice(0, 3);
+  // Retire des technos jusqu'à tenir dans ~65 caractères.
+  while (stack.length > 1 && `${name} — ${stack.join(', ')}${suffix}`.length > 72) stack = stack.slice(0, -1);
+  return `${name} — ${stack.join(', ')}${suffix}`;
+})();
 const seoDescription = d.description.length > 160 ? `${d.description.slice(0, 157).trimEnd()}…` : d.description;
 const jsonLd = await projectJsonLd(entry);
 
@@ -63,6 +69,7 @@ const spec: [string, string][] = [
   description={seoDescription}
   path={projectHref(entry)}
   ogType="article"
+  ogImage={`/og/${entry.slug}.png`}
   ogImageAlt={`${name} — dossier technique de ${PERSONAL_INFO.displayName}`}
   jsonLd={jsonLd}
 >

@@ -2,7 +2,8 @@ export const SITE_URL = 'https://kryshandy.com';
 
 export const PERSONAL_INFO = {
   fullName: 'TCHUENTE TAKODJOU KRYS HANDY',
-  displayName: 'Krys Handy Tchuente',
+  displayName: 'Tchuente Takodjou Krys Handy',
+  shortName: 'Krys Handy',
   givenName: 'Krys Handy',
   familyName: 'Tchuente Takodjou',
   monogram: 'KH',
@@ -13,7 +14,7 @@ export const PERSONAL_INFO = {
   bioShort:
     'Étudiant en Bachelor 2 Informatique à Keyce (Yaoundé), orienté systèmes, réseaux et sécurité. Intégrateur Odoo indépendant, cofondateur de Modulis, 1er prix du Hackathon EEUEZ.',
   seoDescription:
-    'Portfolio de Krys Handy Tchuente, développeur full stack et intégrateur Odoo à Yaoundé : systèmes, réseaux, CI/CD, API REST. Projets, CV et contact.',
+    'Tchuente Takodjou Krys Handy, développeur full stack et intégrateur Odoo à Yaoundé : systèmes, réseaux, CI/CD, API REST. Projets, CV et contact.',
   location: 'Yaoundé, Cameroun',
   locality: 'Yaoundé',
   country: 'CM',

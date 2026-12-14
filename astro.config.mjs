@@ -10,14 +10,23 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: page => !page.endsWith('/rss.xml'),
+      filter: page => !/\/(rss\.xml|sw\.js|404\/?)$/.test(page),
+      changefreq: 'monthly',
+      lastmod: new Date(),
+      serialize(item) {
+        // Accueil et dossiers phares en tête de priorité.
+        if (item.url === 'https://kryshandy.com/') return { ...item, priority: 1.0, changefreq: 'weekly' };
+        if (/\/projets\/(modulis|odoo-migration|karaavel|infra-reseaux|santecam|voxia)\/$/.test(item.url))
+          return { ...item, priority: 0.9 };
+        return { ...item, priority: 0.7 };
+      },
     }),
     tailwind({ applyBaseStyles: false }),
     icon({ include: { lucide: ['*'] } }),
   ],
   markdown: {
     shikiConfig: {
-      theme: 'github-dark',
+      theme: 'github-light',
       wrap: true,
     },
   },
