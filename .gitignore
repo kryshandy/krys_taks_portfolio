@@ -56,6 +56,3 @@ coverage/
 *.pem
 .vercel
 .netlify
-# Outils locaux
-.claude/
-.superpowers/
