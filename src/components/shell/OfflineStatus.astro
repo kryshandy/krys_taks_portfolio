@@ -1,0 +1,32 @@
+---
+// Témoin d'état réseau / cache. Mis à jour par src/scripts/shell.ts.
+// États : « en ligne » (avant mise en cache), « ready » (dispo hors-ligne), « offline ».
+---
+
+<p
+  class="hidden items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-ink-2 lg:inline-flex"
+  data-offline-status
+  data-state="online"
+  role="status"
+  aria-live="polite"
+>
+  <span class="relative inline-block h-2 w-2" aria-hidden="true">
+    <span class="absolute inset-0 rounded-full bg-ink-3" data-dot></span>
+  </span>
+  <span data-label>En ligne</span>
+</p>
+
+<style>
+  [data-state='ready'] [data-dot] {
+    background: rgb(var(--ok));
+  }
+  [data-state='offline'] [data-dot] {
+    background: rgb(var(--signal));
+    animation: blink 1.6s steps(2, start) infinite;
+  }
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+</style>

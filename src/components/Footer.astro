@@ -1,107 +1,60 @@
 ---
-import { SOCIAL_LINKS, NAV_ITEMS, PERSONAL_INFO } from '../utils/constants';
-import { Icon } from 'astro-icon/components';
+import { PERSONAL_INFO, NAV_ITEMS, SOCIAL_LINKS } from '../utils/constants';
+const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-border/50 bg-surface/50 backdrop-blur-xl">
-  <div class="container-premium py-12 lg:py-16">
-    <div class="grid gap-8 md:grid-cols-3 lg:grid-cols-4">
-      <div class="lg:col-span-2">
-        <a href="#accueil" class="group mb-4 flex items-center gap-3" aria-label="Retour en haut">
-          <div
-            class="text-gradient-primary flex h-10 w-10 items-center justify-center rounded-xl border border-primary/30 bg-gradient-to-br from-primary/20 via-primary/10 to-accent/20 font-display text-heading-md font-extrabold"
-          >
-            {PERSONAL_INFO.monogram}
-          </div>
-          <div>
-            <span class="block font-display text-heading-sm font-bold text-foreground"
-              >{PERSONAL_INFO.fullName}</span
-            >
-            <span class="text-caption text-muted-foreground">{PERSONAL_INFO.location}</span>
-          </div>
-        </a>
-        <p class="mb-6 max-w-sm text-body-sm leading-relaxed text-muted-foreground">
-          {PERSONAL_INFO.tagline}
-        </p>
-        <div class="flex flex-wrap gap-2.5">
+<footer class="border-t bg-ink text-paper" style="border-color: rgb(var(--ink))">
+  <div class="frame py-16 sm:py-20">
+    <p class="font-serif text-[clamp(2.6rem,9vw,7.5rem)] leading-[0.9] tracking-[-0.015em]">
+      Fin du dossier.<br /><em class="text-paper/55">On en ouvre un ensemble ?</em>
+    </p>
+
+    <div class="mt-14 grid gap-10 border-t pt-8 sm:grid-cols-3" style="border-color: rgb(var(--paper) / 0.2)">
+      <div>
+        <p class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-paper/50">Contact direct</p>
+        <ul class="mt-3 space-y-1.5">
+          <li><a class="link" href={`mailto:${PERSONAL_INFO.email}`}>{PERSONAL_INFO.email}</a></li>
+          <li><a class="link" href={PERSONAL_INFO.phoneHref}>{PERSONAL_INFO.phone}</a></li>
+          <li>
+            <a class="link" href={PERSONAL_INFO.cvPath} download={PERSONAL_INFO.cvFileName}>CV — PDF</a>
+          </li>
+        </ul>
+      </div>
+      <nav aria-label="Plan du site">
+        <p class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-paper/50">Plan</p>
+        <ul class="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5">
           {
-            SOCIAL_LINKS.map(social => (
-              <a
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                class="flex h-10 w-10 items-center justify-center rounded-xl border border-border/50 bg-surface/50 text-muted-foreground transition-all duration-200 ease-smooth hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
-              >
-                <Icon name={social.icon} class="h-4 w-4" />
-              </a>
+            NAV_ITEMS.map(n => (
+              <li>
+                <a class="link-draw" href={n.href}>
+                  {n.label}
+                </a>
+              </li>
             ))
           }
-        </div>
-      </div>
-
+        </ul>
+      </nav>
       <div>
-        <h3 class="mb-4 text-body font-semibold text-foreground">Navigation</h3>
-        <nav aria-label="Navigation pied de page">
-          <ul class="space-y-2.5">
-            {
-              NAV_ITEMS.map(item => (
-                <li>
-                  <a
-                    href={item.href}
-                    class="text-body-sm text-muted-foreground transition-colors hover:text-primary"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </nav>
-      </div>
-
-      <div>
-        <h3 class="mb-4 text-body font-semibold text-foreground">Coordonnées</h3>
-        <address class="space-y-2.5 text-body-sm not-italic text-muted-foreground">
-          <p class="flex items-center gap-2">
-            <Icon name="lucide:map-pin" class="h-4 w-4 shrink-0 text-primary" />
-            <span>{PERSONAL_INFO.location}</span>
-          </p>
-          <p class="flex items-center gap-2">
-            <Icon name="lucide:mail" class="h-4 w-4 shrink-0 text-primary" />
-            <a
-              href={'mailto:' + PERSONAL_INFO.email}
-              class="truncate transition-colors hover:text-primary">{PERSONAL_INFO.email}</a
-            >
-          </p>
-          <p class="flex items-center gap-2">
-            <Icon name="lucide:phone" class="h-4 w-4 shrink-0 text-primary" />
-            <a href={'tel:' + PERSONAL_INFO.phone} class="transition-colors hover:text-primary"
-              >{PERSONAL_INFO.phone}</a
-            >
-          </p>
-          <div class="pt-2">
-            <span
-              class="inline-flex items-center gap-1.5 rounded-full border border-green-500/30 bg-green-500/10 px-3 py-1 text-caption font-medium text-green-400"
-            >
-              <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-green-400"></span>
-              Ouvert aux opportunités
-            </span>
-          </div>
-        </address>
+        <p class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-paper/50">Ailleurs</p>
+        <ul class="mt-3 space-y-1.5">
+          {
+            SOCIAL_LINKS.filter(s => s.name === 'GitHub' || s.name === 'LinkedIn').map(s => (
+              <li>
+                <a class="link-draw" href={s.href} target="_blank" rel="noopener me">
+                  {s.name} ↗
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </div>
 
     <div
-      class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border/50 pt-8 sm:flex-row"
+      class="mt-14 flex flex-col gap-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/45 sm:flex-row sm:justify-between"
     >
-      <p class="text-center text-body-sm text-muted-foreground sm:text-left">
-        © {new Date().getFullYear()}
-        {PERSONAL_INFO.fullName}. Tous droits réservés.
-      </p>
-      <p class="text-center font-mono text-caption text-muted-foreground/70 sm:text-right">
-        Conçu avec Astro, Tailwind CSS & Rigueur d'Ingénierie
-      </p>
+      <p>© {year} {PERSONAL_INFO.fullName} · {PERSONAL_INFO.location}</p>
+      <p>Statique · Hors-ligne · Aucun traceur</p>
     </div>
   </div>
 </footer>

@@ -1,100 +1,102 @@
 ---
-import ThemeToggle from './ThemeToggle.astro';
-import { Icon } from 'astro-icon/components';
 import { PERSONAL_INFO, NAV_ITEMS } from '../utils/constants';
+import OfflineStatus from './shell/OfflineStatus.astro';
+import ThemeToggle from './ThemeToggle.astro';
 ---
 
 <header
-  class="fixed left-0 right-0 top-0 z-[100] border-b border-border/40 bg-background/80 backdrop-blur-xl"
+  class="sticky top-0 z-50 border-b bg-paper/95 supports-[backdrop-filter]:bg-paper/90"
+  style="border-color: rgb(var(--rule) / 0.85)"
 >
-  <nav class="container-premium" aria-label="Navigation principale">
-    <div class="flex h-16 items-center justify-between gap-4">
-      <a
-        href="#accueil"
-        class="flex items-center gap-3 text-foreground transition-opacity hover:opacity-80"
-        aria-label="Accueil"
+  <div class="frame flex h-16 items-center gap-4">
+    <a href="/" class="group flex items-center gap-3" aria-label={`${PERSONAL_INFO.displayName} — accueil`}>
+      <span
+        class="grid h-9 w-9 place-items-center border border-ink font-serif text-[1.15rem] leading-none transition-colors group-hover:bg-ink group-hover:text-paper"
+        aria-hidden="true">{PERSONAL_INFO.monogram}</span
       >
-        <div
-          class="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 font-display text-heading-sm font-extrabold text-primary"
-        >
-          {PERSONAL_INFO.monogram}
-        </div>
-        <span class="hidden font-display text-body-sm font-bold leading-tight sm:inline"
-          >{PERSONAL_INFO.displayName}</span
-        >
-      </a>
+      <span class="hidden flex-col leading-tight md:flex">
+        <span class="text-[0.92rem] font-semibold tracking-tight">{PERSONAL_INFO.displayName}</span>
+        <span class="meta !text-[0.62rem]">Dossier technique · 2026</span>
+      </span>
+    </a>
 
-      <div class="hidden items-center gap-1 lg:flex">
+    <nav aria-label="Navigation principale" class="ml-6 hidden xl:block">
+      <ul class="flex items-center gap-6">
         {
           NAV_ITEMS.map(item => (
-            <a
-              href={item.href}
-              class="rounded-lg px-3 py-1.5 text-body-sm font-medium text-muted-foreground transition-all duration-200 ease-smooth hover:bg-surface-elevated/50 hover:text-foreground"
-            >
-              {item.label}
-            </a>
+            <li>
+              <a href={item.href} class="link-draw text-[0.9rem] text-ink-2 hover:text-ink">
+                {item.label}
+              </a>
+            </li>
           ))
         }
-      </div>
+      </ul>
+    </nav>
 
-      <div class="flex items-center gap-2">
-        <ThemeToggle />
+    <div class="ml-auto flex items-center gap-2 sm:gap-3">
+      <OfflineStatus />
 
-        <button
-          class="rounded-xl p-2 text-muted-foreground transition-all hover:bg-accent/5 hover:text-foreground lg:hidden"
-          aria-label="Ouvrir le menu"
-          data-mobile-menu-toggle
+      <button
+        type="button"
+        data-open-palette
+        class="hidden items-center gap-2 border px-2.5 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink-2 transition-colors hover:text-ink sm:inline-flex"
+        style="border-color: rgb(var(--rule) / 0.3)"
+        aria-label="Ouvrir la palette de commandes (Ctrl+K)"
+        aria-keyshortcuts="Control+K Meta+K"
+      >
+        <span>Commandes</span>
+        <kbd class="border px-1 text-[0.65rem]" style="border-color: rgb(var(--rule) / 0.3)">⌘K</kbd>
+      </button>
+
+      <button type="button" data-open-recruiter class="btn !px-3 !py-2 !text-[0.68rem] sm:!px-4">
+        <span class="hidden sm:inline">Version recruteur</span><span class="sm:hidden">Recruteur</span>
+        <span class="text-signal" aria-hidden="true">· 30 s</span>
+      </button>
+
+      <ThemeToggle />
+
+      <details class="relative xl:hidden" data-mobile-menu>
+        <summary
+          class="grid h-9 w-9 cursor-pointer list-none place-items-center border text-ink [&::-webkit-details-marker]:hidden"
+          style="border-color: rgb(var(--rule) / 0.3)"
+          aria-label="Menu"
         >
-          <Icon name="lucide:menu" class="h-5 w-5" />
-        </button>
-      </div>
-    </div>
-
-    <div
-      class="h-0 overflow-hidden transition-all duration-300 ease-smooth lg:hidden"
-      data-mobile-menu
-    >
-      <div class="space-y-1 border-t border-border/40 py-4">
-        {
-          NAV_ITEMS.map(item => (
-            <a
-              href={item.href}
-              class="block rounded-xl px-3 py-2.5 text-body-sm font-medium text-muted-foreground transition-all duration-200 ease-smooth hover:bg-accent/5 hover:text-foreground"
-            >
-              {item.label}
-            </a>
-          ))
-        }
-        <div class="border-t border-border/40 pt-3">
-          <a
-            href={PERSONAL_INFO.cvPath}
-            download
-            class="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-2.5 text-body-sm font-semibold text-primary-foreground"
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"
+            ><path d="M1 4h14M1 8h14M1 12h14" stroke="currentColor" stroke-width="1.4"></path></svg
           >
-            <Icon name="lucide:download" class="h-4 w-4" />
-            Télécharger mon CV
-          </a>
-        </div>
-      </div>
+        </summary>
+        <nav
+          aria-label="Navigation mobile"
+          class="absolute right-0 top-12 w-[min(18rem,calc(100vw-2rem))] border bg-paper p-2 shadow-[6px_6px_0_rgb(var(--ink)/0.9)]"
+          style="border-color: rgb(var(--ink))"
+        >
+          <ul>
+            {
+              NAV_ITEMS.map((item, i) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="flex items-baseline gap-3 px-3 py-2.5 text-[1rem] hover:bg-paper-2"
+                  >
+                    <span class="meta">{String(i + 1).padStart(2, '0')}</span>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+            <li class="mt-1 border-t pt-1 rule">
+              <a
+                href={PERSONAL_INFO.cvPath}
+                download={PERSONAL_INFO.cvFileName}
+                class="flex items-baseline gap-3 px-3 py-2.5 text-[1rem] hover:bg-paper-2"
+              >
+                <span class="meta">PDF</span>Télécharger le CV
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </details>
     </div>
-  </nav>
-
-  <script is:inline>
-    var toggle = document.querySelector('[data-mobile-menu-toggle]');
-    var menu = document.querySelector('[data-mobile-menu]');
-    if (toggle && menu) {
-      toggle.addEventListener('click', function () {
-        var isOpen = menu.classList.toggle('h-auto');
-        menu.classList.toggle('h-0');
-        toggle.setAttribute('aria-expanded', String(isOpen));
-      });
-      menu.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          menu.classList.remove('h-auto');
-          menu.classList.add('h-0');
-          toggle.setAttribute('aria-expanded', 'false');
-        });
-      });
-    }
-  </script>
+  </div>
 </header>

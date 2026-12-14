@@ -1,0 +1,106 @@
+---
+import { PERSONAL_INFO, PROOFS } from '../../utils/constants';
+import { getFlagships, projectHref, projectName, ROLE_LABELS } from '../../utils/projects';
+
+const flagships = await getFlagships();
+const keyStack = [
+  'Python / Django',
+  'React / Next.js',
+  'Flutter · Kotlin',
+  'GitHub Actions · Docker',
+  'Windows Server · Linux',
+  'Cisco IOS · OSPF · VLAN',
+  'Odoo · PostgreSQL',
+  'OpenAPI · REST',
+];
+---
+
+<dialog
+  id="recruiter-panel"
+  aria-labelledby="recruiter-title"
+  class="m-0 ml-auto h-dvh max-h-dvh w-full max-w-[44rem] overflow-y-auto border-l bg-paper p-0 text-ink backdrop:bg-[rgb(var(--ink)/0.45)]"
+  style="border-color: rgb(var(--ink))"
+>
+  <div class="flex items-center justify-between border-b px-6 py-4 rule-strong sm:px-10">
+    <p class="meta"><b class="font-medium text-signal-ink">Version recruteur</b> · lecture 30 s</p>
+    <form method="dialog">
+      <button class="meta link-draw !text-ink" aria-label="Fermer la version recruteur">Fermer [Échap]</button>
+    </form>
+  </div>
+
+  <div class="px-6 py-8 sm:px-10">
+    <h2 id="recruiter-title" class="font-serif text-[clamp(2.2rem,6vw,3.4rem)] leading-[0.95]">
+      {PERSONAL_INFO.displayName}
+    </h2>
+    <p class="mt-3 text-[1.05rem] text-ink-2">{PERSONAL_INFO.role}</p>
+
+    <dl class="mt-8 grid gap-0 text-[0.98rem]">
+      <div class="grid grid-cols-[8.5rem_1fr] gap-4 border-t py-3 rule">
+        <dt class="meta pt-1">Recherche</dt>
+        <dd>{PERSONAL_INFO.seeking}</dd>
+      </div>
+      <div class="grid grid-cols-[8.5rem_1fr] gap-4 border-t py-3 rule">
+        <dt class="meta pt-1">Aujourd’hui</dt>
+        <dd>Intégrateur Odoo indépendant · cofondateur de Modulis · Bachelor 2 à Keyce</dd>
+      </div>
+      <div class="grid grid-cols-[8.5rem_1fr] gap-4 border-t py-3 rule">
+        <dt class="meta pt-1">Basé à</dt>
+        <dd>{PERSONAL_INFO.location} · {PERSONAL_INFO.languages.join(' · ')}</dd>
+      </div>
+    </dl>
+
+    <h3 class="meta mt-10 border-b pb-2 rule-strong">Preuves</h3>
+    <ul class="grid grid-cols-2 sm:grid-cols-4">
+      {
+        PROOFS.map(p => (
+          <li class="border-b py-4 pr-3 rule">
+            <span class="block font-serif text-[1.9rem] leading-none">{p.value}</span>
+            <span class="mt-2 block text-[0.85rem] text-ink-2">{p.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h3 class="meta mt-10 border-b pb-2 rule-strong">Dossiers phares</h3>
+    <ol>
+      {
+        flagships.map((p, i) => (
+          <li class="border-b rule">
+            <a href={projectHref(p)} class="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-3 py-3">
+              <span class="meta">{String(i + 1).padStart(2, '0')}</span>
+              <span>
+                <span class="font-semibold group-hover:text-signal-ink">{projectName(p)}</span>
+                <span class="block text-[0.88rem] text-ink-2">{p.data.description}</span>
+              </span>
+              <span class="meta hidden sm:inline">{ROLE_LABELS[p.data.role]}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h3 class="meta mt-10 border-b pb-2 rule-strong">Stack principale</h3>
+    <p class="mt-3 font-mono text-[0.85rem] leading-7 text-ink-2">{keyStack.join('  /  ')}</p>
+
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a href={PERSONAL_INFO.cvPath} download={PERSONAL_INFO.cvFileName} class="btn">
+        Télécharger le CV <span aria-hidden="true">↓</span>
+      </a>
+      <a href={`mailto:${PERSONAL_INFO.email}`} class="btn-ghost">Écrire un e-mail</a>
+      <a href={PERSONAL_INFO.phoneHref} class="btn-ghost">{PERSONAL_INFO.phone}</a>
+      <a href={PERSONAL_INFO.linkedin} class="btn-ghost" rel="noopener" target="_blank">LinkedIn ↗</a>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  dialog[open] {
+    animation: slide-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @keyframes slide-in {
+    from {
+      transform: translateX(24px);
+      opacity: 0;
+    }
+  }
+</style>
