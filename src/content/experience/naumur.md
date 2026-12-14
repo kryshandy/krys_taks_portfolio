@@ -11,7 +11,7 @@ achievements:
   - 'Back-end et API REST en Python / Django'
   - 'Applications mobiles Flutter'
   - 'Analyse de données'
-  - 'Projets phares : Karaavel, MyTechMonster, callapp PADESCE'
+  - 'Projets phares : Karaavel (app.karaavel.com), MyTechMonster (mytechmonster.com), callapp PADESCE (call.naumur.com), boutique Veyrys (veyrys.com)'
 stack: ['Python', 'Django', 'Flutter', 'pandas', 'PostgreSQL']
 order: 2
 ---

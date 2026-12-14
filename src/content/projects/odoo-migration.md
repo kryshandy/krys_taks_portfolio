@@ -8,7 +8,7 @@ year: 2026
 startDate: '2026-10'
 stack: ['Odoo', 'Sage', 'Gestion de stocks', 'Point de vente', 'Excel', 'Reprise de données']
 description: "Prestataire et intégrateur Odoo indépendant : paramétrage d'Odoo pour des supermarchés et migration depuis Sage, avec reprise et contrôle qualité de près de 2 000 articles."
-problem: "Des supermarchés doivent quitter Sage pour Odoo sans perdre ni corrompre leur catalogue, leurs stocks et leur caisse, et sans arrêter la vente."
+problem: 'Des supermarchés doivent quitter Sage pour Odoo sans perdre ni corrompre leur catalogue, leurs stocks et leur caisse, et sans arrêter la vente.'
 solution: "Paramétrage d'Odoo (stocks, articles, point de vente), puis reprise des données depuis Sage avec un contrôle qualité article par article avant la bascule."
 impact: 'Près de 2 000 articles repris et contrôlés dans Odoo ; stocks, articles et point de vente opérationnels pour des clients réels.'
 metrics:

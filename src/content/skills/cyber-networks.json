@@ -5,16 +5,7 @@
   "years": 2,
   "description": "Cisco IOS (VLAN, OSPF, ACL), services DNS / DHCP, analyse Wireshark, Kali, analyse de risques EBIOS et certification OPSWAT CIP.",
   "icon": "lucide:shield-check",
-  "tags": [
-    "Cisco IOS",
-    "VLAN",
-    "OSPF",
-    "ACL",
-    "DNS / DHCP",
-    "Wireshark",
-    "Kali",
-    "EBIOS"
-  ],
+  "tags": ["Cisco IOS", "VLAN", "OSPF", "ACL", "DNS / DHCP", "Wireshark", "Kali", "EBIOS"],
   "featured": true,
   "order": 2
 }

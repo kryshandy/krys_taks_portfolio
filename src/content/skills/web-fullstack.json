@@ -5,16 +5,7 @@
   "years": 2,
   "description": "Back-ends Python / Django et Laravel, front-ends React et Next.js, Node.js et Tailwind CSS.",
   "icon": "lucide:code",
-  "tags": [
-    "Python",
-    "Django",
-    "Laravel",
-    "Node.js",
-    "React",
-    "Next.js",
-    "Tailwind CSS",
-    "Vite"
-  ],
+  "tags": ["Python", "Django", "Laravel", "Node.js", "React", "Next.js", "Tailwind CSS", "Vite"],
   "featured": true,
   "order": 3
 }

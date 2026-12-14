@@ -10,7 +10,7 @@ description: 'Cofondateur et développeur full stack de Modulis (modulis.tech) :
 problem: "Un profil professionnel en ligne n'a de valeur que s'il est authentique, trouvable sur les moteurs de recherche et facile à partager en personne."
 solution: "Développement de Modulis Profils : vérification d'identité par code OTP, pages de profil optimisées pour le SEO, intégration d'une API de paiement via un agrégateur et liaison avec des cartes NFC."
 impact: "Un produit réel porté en cofondation, de la conception à l'intégration du paiement : chaîne complète profil → vérification → paiement → carte physique."
-demoUrl: 'https://modulis.tech'
+demoUrl: 'https://www.modulis.tech/'
 featured: true
 highlight: true
 client: 'Modulis (modulis.tech)'

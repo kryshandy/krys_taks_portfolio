@@ -18,6 +18,7 @@ metrics:
     value: '<80ms'
   - label: 'Applications clientes'
     value: 'Web & Mobile'
+demoUrl: 'https://app.karaavel.com/'
 repoUrl: 'https://github.com/naumur2017-del/Karaavel-Pro-Frontend'
 featured: true
 highlight: false

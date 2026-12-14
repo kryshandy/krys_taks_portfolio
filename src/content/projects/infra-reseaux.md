@@ -5,7 +5,19 @@ type: 'architecture'
 status: 'production'
 role: 'lead'
 year: 2026
-stack: ['Windows Server 2022', 'Active Directory', 'DNS', 'DHCP', 'IIS (HTTPS)', 'Packet Tracer', 'OSPF', 'VLAN', 'VLSM', 'ACL']
+stack:
+  [
+    'Windows Server 2022',
+    'Active Directory',
+    'DNS',
+    'DHCP',
+    'IIS (HTTPS)',
+    'Packet Tracer',
+    'OSPF',
+    'VLAN',
+    'VLSM',
+    'ACL',
+  ]
 description: "Deux infrastructures montées de bout en bout : un domaine Windows Server 2022 complet et la conception d'un réseau hospitalier OSPF multi-zones segmenté par VLAN et ACL."
 problem: "Une organisation a besoin d'une identité centralisée et de services réseau fiables ; un hôpital a besoin d'un réseau segmenté où chaque service est isolé et protégé."
 solution: "Windows Server 2022 : Active Directory, DNS, DHCP, IIS en HTTPS et messagerie. Réseau hospitalier sous Packet Tracer : routage OSPF multi-zones, VLAN par service, plan d'adressage VLSM et listes de contrôle d'accès."
