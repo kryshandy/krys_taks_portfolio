@@ -1,6 +1,0 @@
-# robots.txt — kryshandy.com
-User-agent: *
-Allow: /
-Disallow: /sw.js
-
-Sitemap: https://kryshandy.com/sitemap-index.xml

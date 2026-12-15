@@ -7,3 +7,7 @@ compatibility_date = "2025-01-01"
 
 [assets]
 directory = "./dist"
+# Sert dist/404.html (avec statut 404) pour toute URL inconnue.
+not_found_handling = "404-page"
+# /projets/modulis -> /projets/modulis/ (URL canoniques avec barre finale).
+html_handling = "auto-trailing-slash"
