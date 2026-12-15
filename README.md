@@ -1,7 +1,7 @@
 # Portfolio — Tchuente Takodjou Krys Handy
 
 Portfolio de **Tchuente Takodjou Krys Handy** : systèmes & réseaux · développement full stack · CI/CD · Odoo.
-En ligne sur [kryshandy.com](https://kryshandy.com).
+En ligne sur [krys-taks-portfolio.tchuentekryshandy-7da.workers.dev](https://krys-taks-portfolio.tchuentekryshandy-7da.workers.dev). L'adresse du site se règle dans `site.config.mjs`.
 
 ## Le concept : un « système résilient »
 

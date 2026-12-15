@@ -1,4 +1,5 @@
-export const SITE_URL = 'https://kryshandy.com';
+/** Origine publique du site, définie dans site.config.mjs (via `site` d'Astro). */
+export const SITE_URL = import.meta.env.SITE.replace(/\/+$/, '');
 
 export const PERSONAL_INFO = {
   fullName: 'TCHUENTE TAKODJOU KRYS HANDY',

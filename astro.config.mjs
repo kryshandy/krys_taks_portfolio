@@ -3,9 +3,10 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwind from '@astrojs/tailwind';
 import icon from 'astro-icon';
+import { SITE_URL } from './site.config.mjs';
 
 export default defineConfig({
-  site: 'https://kryshandy.com',
+  site: SITE_URL,
   trailingSlash: 'always',
   integrations: [
     mdx(),
@@ -15,8 +16,7 @@ export default defineConfig({
       lastmod: new Date(),
       serialize(item) {
         // Accueil et dossiers phares en tête de priorité.
-        if (item.url === 'https://kryshandy.com/')
-          return { ...item, priority: 1.0, changefreq: 'weekly' };
+        if (item.url === `${SITE_URL}/`) return { ...item, priority: 1.0, changefreq: 'weekly' };
         if (
           /\/projets\/(modulis|odoo-migration|karaavel|infra-reseaux|santecam|voxia)\/$/.test(
             item.url

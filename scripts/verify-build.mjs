@@ -3,6 +3,7 @@
 // Usage : npm run build && npm run verify
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { SITE_URL } from '../site.config.mjs';
 
 const DIST = 'dist';
 const CV = '/CV_Krys_Handy_Tchuente.pdf';
@@ -47,7 +48,7 @@ for (const slug of slugs) {
   check(page, `Page projet manquante : /projets/${slug}/`);
   if (page) {
     check(
-      page.includes(`rel="canonical" href="https://kryshandy.com/projets/${slug}/"`),
+      page.includes(`rel="canonical" href="${SITE_URL}/projets/${slug}/"`),
       `Canonical absent : ${slug}`
     );
     check(page.includes('application/ld+json'), `JSON-LD absent : ${slug}`);
@@ -92,7 +93,7 @@ check((home.match(/<h1[\s>]/g) || []).length === 1, "L'accueil doit avoir exacte
 check(existsSync(join(DIST, '404.html')), 'Page 404 absente');
 check(existsSync(join(DIST, 'sitemap-index.xml')), 'Sitemap absent');
 check(
-  read(join(DIST, 'robots.txt')).includes('Sitemap: https://kryshandy.com/sitemap-index.xml'),
+  read(join(DIST, 'robots.txt')).includes(`Sitemap: ${SITE_URL}/sitemap-index.xml`),
   'robots.txt sans Sitemap'
 );
 

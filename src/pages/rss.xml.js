@@ -11,7 +11,7 @@ export async function GET(context) {
     title: 'Tchuente Takodjou Krys Handy — Journal technique',
     description:
       'Jalons de projets, missions, certifications et distinctions de Tchuente Takodjou Krys Handy : systèmes, réseaux, développement full stack et Odoo.',
-    site: context.site || 'https://kryshandy.com',
+    site: context.site,
     items: sorted.slice(0, 20).map(activity => ({
       title: activity.data.title,
       link: activity.data.url || activity.data.repo || '/#activite',

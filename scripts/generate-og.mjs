@@ -3,6 +3,9 @@
 import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
+import { SITE_URL } from '../site.config.mjs';
+
+const HOST = new URL(SITE_URL).hostname.replace(/^www\./, '');
 
 const PAPER = '#E3E5DF';
 const INK = '#1A201E';
@@ -43,7 +46,7 @@ function frame(inner, meta) {
   <line x1="60" y1="548" x2="1140" y2="548" stroke="${INK}" stroke-width="1.5"/>
   <rect x="60" y="566" width="40" height="40" rx="3" fill="${INK}"/>
   <text x="80" y="593" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="19" fill="${PAPER}">KH</text>
-  <text x="118" y="593" font-family="${MONO}" font-size="22" font-weight="600" fill="${INK}">kryshandy.com</text>
+  <text x="118" y="593" font-family="${MONO}" font-size="22" font-weight="600" fill="${INK}">${esc(HOST)}</text>
   <text x="1140" y="593" text-anchor="end" font-family="${MONO}" font-size="22" fill="${MUTED}">Systèmes et réseaux, full stack, CI/CD, Odoo</text>
 </svg>`;
 }
